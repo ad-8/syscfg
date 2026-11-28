@@ -45,21 +45,25 @@
         babashka
         bat
         delta
-        (pkgs.emacsWithMu4e or emacs)
         eza
         fd
         file
         fzf
         htop
+        inxi # Full featured CLI system information tool
+        lm_sensors # provides `sensors` cmd to show cpu temp etc.
         ncdu
         nh
         nil # Nix language server
         nixfmt
         (nnn.override { withNerdIcons = true; })
+        pciutils # lspci and more
         psmisc # provides killall
         ripgrep
+        smartmontools
         tokei
         tree
+        usbutils # lsusb and more
         wget
         zoxide
       ];

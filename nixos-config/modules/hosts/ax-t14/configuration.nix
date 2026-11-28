@@ -16,6 +16,7 @@ in
       workstation
 
       # features
+      emacs
       syncthing
       keyd
       zfs

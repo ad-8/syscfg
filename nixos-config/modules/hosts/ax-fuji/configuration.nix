@@ -22,6 +22,7 @@ in
       searx
 
       # features
+      emacs
       syncthing
       openssh
       podman

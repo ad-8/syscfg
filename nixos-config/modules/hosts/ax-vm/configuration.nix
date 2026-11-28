@@ -13,6 +13,7 @@ in
 
       # features
       audio
+      emacs
 
       # cli
       btop

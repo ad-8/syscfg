@@ -1,4 +1,8 @@
 {
+  flake.modules.nixos.emacs = { pkgs, ... }: {
+    environment.systemPackages = [ (pkgs.emacsWithMu4e or pkgs.emacs) ];
+  };
+
   flake.modules.homeManager.doom =
     { config, ... }:
     let

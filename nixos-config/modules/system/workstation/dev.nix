@@ -9,7 +9,6 @@
         jq
         sqlitebrowser
         youplot # cli plots
-        gcc
       ];
     };
 }

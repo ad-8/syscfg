@@ -7,6 +7,7 @@
         cargo
         cargo-outdated
         clippy
+        gcc # Provides cc for linking Rust binaries.
         rust-analyzer
         rustc
         rustfmt

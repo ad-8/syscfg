@@ -17,6 +17,7 @@ in
       workstation
 
       # features
+      emacs
       syncthing
       clamav
       distrobox
