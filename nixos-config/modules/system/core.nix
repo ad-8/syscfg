@@ -53,6 +53,8 @@
         htop
         ncdu
         nh
+        nil # Nix language server
+        nixfmt
         (nnn.override { withNerdIcons = true; })
         psmisc # provides killall
         ripgrep

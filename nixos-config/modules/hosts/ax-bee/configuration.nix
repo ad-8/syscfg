@@ -41,6 +41,8 @@ in
           mu4e
           strawberry
           restic
+          rust
+          gleam
         ];
       }
     ];
