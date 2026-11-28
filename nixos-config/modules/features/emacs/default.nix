@@ -1,4 +1,14 @@
 {
+  flake.modules.homeManager.doom =
+    { config, ... }:
+    let
+      doomDir = "syscfg/doom/.config/doom";
+    in
+    {
+      xdg.configFile."doom".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${doomDir}";
+    };
+
   flake.modules.homeManager.emacs =
     { pkgs, ... }:
     let
