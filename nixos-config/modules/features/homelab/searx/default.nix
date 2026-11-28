@@ -11,7 +11,7 @@ in
 
       networking.firewall.allowedTCPPorts = [ 8888 ];
 
-      age.secrets.searx-secret-key.file = ../../secrets/searx-secret-key.age;
+      age.secrets.searx-secret-key.file = ../../../../secrets/searx-secret-key.age;
 
       services.searx = {
         enable = true;
