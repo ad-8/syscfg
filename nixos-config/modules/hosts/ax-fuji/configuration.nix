@@ -11,7 +11,7 @@ in
       core
       home-manager
 
-      # services
+      # homelab
       audiobookshelf
       forgejo
       gatus-push
@@ -20,13 +20,11 @@ in
       navidrome
       radicale
       searx
-      syncthing
 
-      # system
+      # features
+      syncthing
       openssh
       podman
-
-      # cli
       restic
 
       # host

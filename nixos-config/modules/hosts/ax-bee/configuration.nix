@@ -16,10 +16,8 @@ in
       mango
       workstation
 
-      # services
+      # features
       syncthing
-
-      # system
       clamav
       distrobox
       keyd
@@ -28,12 +26,9 @@ in
       virtman
       zfs
 
-      # apps
       firefox
       gaming
       mu4e
-
-      # cli
       restic
 
       # host

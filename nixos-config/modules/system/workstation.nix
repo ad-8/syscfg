@@ -64,7 +64,6 @@
     gtk
     mime
     mpv
-    pkgs-core
     pkgs-dev
     pkgs-extra
     pkgs-gui

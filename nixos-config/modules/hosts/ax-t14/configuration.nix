@@ -15,17 +15,11 @@ in
       mango
       workstation
 
-      # services
+      # features
       syncthing
-
-      # system
       keyd
       zfs
-
-      # apps
       firefox
-
-      # cli
       restic
 
       # host

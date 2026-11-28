@@ -11,7 +11,7 @@ in
       core
       home-manager
 
-      # role
+      # features
       audio
 
       # cli
@@ -20,15 +20,21 @@ in
       # host
       ax-vm
       {
-        home-manager.users.ax.imports = with modules.homeManager; [
-          emacs
-          fastfetch
-          git
-          pkgs-core
-          starship
-          tmux
-          vim
-        ];
+        home-manager.users.ax = { pkgs, ... }: {
+          imports = with modules.homeManager; [
+            emacs
+            fastfetch
+            git
+            starship
+            tmux
+            vim
+          ];
+
+          home.packages = with pkgs; [
+            foot
+            tealdeer
+          ];
+        };
       }
     ];
   };
