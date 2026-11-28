@@ -41,6 +41,17 @@ Per-app color palettes; picked up by the theme switcher (see above) to populate 
 ## IV. nixos
 Second time's the charm?
 
+### Configuration layout
+
+Each host's `nixos-config/modules/hosts/<host>/configuration.nix` selects its
+modules. Other files in the same host directory can add settings to that host's
+NixOS module. The host imports its local `_hardware-configuration.nix` explicitly.
+
+Opt-in features live under `nixos-config/modules/features/`. A feature can
+provide NixOS and Home Manager modules in the same `default.nix`. Hosts select
+the NixOS half in their system module list and the Home Manager half in
+`home-manager.users.ax.imports`. Services under `features/homelab/` are selected
+individually, so multiple hosts can use any of them.
 
 ### Installation with LUKS -> convert to flake-based config
 

@@ -40,6 +40,7 @@ in
           gaming
           mu4e
           strawberry
+          restic
         ];
       }
     ];

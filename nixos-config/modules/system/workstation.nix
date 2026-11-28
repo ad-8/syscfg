@@ -67,7 +67,6 @@
     pkgs-dev
     pkgs-extra
     pkgs-gui
-    restic
     starship
     swappy
     swayimg
