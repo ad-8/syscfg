@@ -13,6 +13,8 @@ This ~config.org~ gets tangled automatically into a ~config.el~ by Doom.
 - [[#configuration-of-basic-internal-settings][Configuration of basic internal settings]]
   - [[#eww-popup-height-and-default-browser][eww popup height and default browser]]
   - [[#clean-up----misc-stuff][clean up -- Misc Stuff]]
+  - [[#dired-details-and-dotfiles][dired details and dotfiles]]
+  - [[#doc-view-resolution][doc-view resolution]]
 - [[#configurations-of-external-packages][Configurations of external packages]]
   - [[#denote][denote]]
   - [[#dired-preview][dired-preview]]
@@ -263,7 +265,127 @@ doesn't accept everywhere, so it stays bash. =M-x shell= uses
         dirvish-preview-dired-sync-omit t))
 
 (after! dired-x
-  (setq dired-omit-files (concat dired-omit-files "\\|\\`[.]")))
+  (setq dired-omit-files (concat dired-omit-files "\\|\\`[.]")
+        dired-omit-size-limit nil)
+  (define-key dired-mode-map [remap dired-omit-mode] #'ax/dired-toggle-omit))
+
+(defvar ax/dired-omit-enabled t
+  "Non-nil means hide files that match Dired's omit rules in this session.")
+
+(defvar ax/dired-last-visited-buffer nil
+  "Dired buffer last selected, or nil when another mode was selected.")
+
+(defun ax/dired-special-listing-p ()
+  "Return non-nil for listings the session-wide toggle skips.
+These include Find Dired, Locate, Dirvish fd, and Virtual Dired."
+  (or (and (local-variable-p 'dired-sort-inhibit) dired-sort-inhibit)
+      (derived-mode-p 'locate-mode)
+      (eq revert-buffer-function #'dired-virtual-revert)
+      (alist-get :fd-info (bound-and-true-p dirvish--props))))
+
+(defun ax/dired-remember-subtree-marks ()
+  "Return a hash table of marks and deletion flags in expanded subtrees.
+Each entry maps a full file name to its mark character."
+  (let ((marks (make-hash-table :test #'equal)))
+    (save-excursion
+      (goto-char (point-min))
+      (while (re-search-forward dired-re-mark nil t)
+        (when-let* ((inside (get-char-property (line-beginning-position)
+                                              'dired-subtree-name))
+                    (file (dired-get-filename nil t)))
+          (puthash file (preceding-char) marks))))
+    marks))
+
+(defun ax/dired-restore-subtree-marks (marks)
+  "Put saved MARKS back on the files in rebuilt Dirvish subtrees.
+MARKS maps full file names to mark characters."
+  (let ((inhibit-read-only t))
+    (save-excursion
+      (goto-char (point-min))
+      (while (not (eobp))
+        (when-let* ((inside (get-char-property (point) 'dired-subtree-name))
+                    (file (dired-get-filename nil t))
+                    (mark (gethash file marks)))
+          (subst-char-in-region (point) (1+ (point)) (char-after) mark))
+        (forward-line 1)))))
+
+(defun ax/dired-sync-omit ()
+  "Apply the session's visibility setting to the current Dired listing.
+Report an error if the listing cannot be updated."
+  (when (derived-mode-p 'dired-mode)
+    (require 'dired-x)
+    (unless (or (ax/dired-special-listing-p)
+                (eq dired-omit-mode ax/dired-omit-enabled))
+      (let ((buffer (current-buffer))
+            (name (buffer-name))
+            (previous dired-omit-mode))
+        (condition-case err
+            (let ((marks (and (not ax/dired-omit-enabled)
+                              (bound-and-true-p dirvish-subtree--overlays)
+                              (ax/dired-remember-subtree-marks))))
+              (dired-omit-mode (if ax/dired-omit-enabled 1 -1))
+              ;; Dired restores marks before Dirvish reinserts the subtrees.
+              (when (and marks (not (hash-table-empty-p marks)))
+                (ax/dired-restore-subtree-marks marks)))
+          ((error quit)
+           (when (buffer-live-p buffer)
+             (with-current-buffer buffer
+               (setq dired-omit-mode previous)
+               (force-mode-line-update)))
+           (if (eq (car err) 'quit)
+               (signal (car err) (cdr err))
+             (message "Could not update hidden files in %s (%s)"
+                      name (error-message-string err)))))))))
+
+(defun ax/dired-sync-omit-on-entry ()
+  "Apply the session setting when the selected window enters a Dired buffer."
+  (with-current-buffer (window-buffer (selected-window))
+    (let ((listing (and (derived-mode-p 'dired-mode) (current-buffer))))
+      (unless (eq listing ax/dired-last-visited-buffer)
+        (setq ax/dired-last-visited-buffer listing)
+        (when listing
+          ;; A quit escaping this hook would make Emacs remove it.
+          (condition-case nil
+              (ax/dired-sync-omit)
+            (quit nil)))))))
+
+(defun ax/dired-toggle-omit ()
+  "Show or hide files that match Dired's omit rules.
+In ordinary directory listings, update the current buffer and apply the
+setting to other listings as you visit them.  In search results or
+Virtual Dired, toggle only this buffer."
+  (interactive)
+  (if (ax/dired-special-listing-p)
+      (call-interactively #'dired-omit-mode)
+    (setq ax/dired-omit-enabled (not ax/dired-omit-enabled))
+    (ax/dired-sync-omit)))
+
+(defun ax/wdired-revert-with-session-omit (revert &rest args)
+  "Refresh Wdired using the session's visibility setting.
+For ordinary listings, apply the setting before calling REVERT with ARGS.
+Restore the buffer's previous setting if refresh fails or is canceled."
+  (if (ax/dired-special-listing-p)
+      (apply revert args)
+    (let ((buffer (current-buffer))
+          (previous dired-omit-mode)
+          completed)
+      (setq dired-omit-mode ax/dired-omit-enabled)
+      (unwind-protect
+          (prog1 (apply revert args)
+            (setq completed t))
+        (unless completed
+          (when (buffer-live-p buffer)
+            (with-current-buffer buffer
+              (setq dired-omit-mode previous)
+              (force-mode-line-update))))))))
+
+;; Replace Doom's hook, which always enables omission in new buffers.
+(remove-hook 'dired-mode-hook #'dired-omit-mode)
+(add-hook 'dired-mode-hook #'ax/dired-sync-omit)
+(add-hook 'post-command-hook #'ax/dired-sync-omit-on-entry)
+
+(after! wdired
+  (advice-add 'wdired-revert :around #'ax/wdired-revert-with-session-omit))
 #+end_src
 
 ** doc-view resolution
