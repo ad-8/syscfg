@@ -988,6 +988,21 @@ Fall back to `tmr-notification-notify' if notify-send is unavailable."
                      (start-process "wtype" nil "wtype" "-s" "350" "--" (buffer-string))
                      (delete-frame)))))
 
+(defvar vertico-preselect)
+
+(defun ax/set-background-opacity ()
+  "Set the selected frame's background opacity as a whole percentage."
+  (interactive)
+  (let* ((vertico-preselect 'prompt)
+         (input (completing-read "Background opacity (0–100, empty to keep): "
+                                 '("80" "90" "95" "97" "100"))))
+    (unless (string-empty-p input)
+      (let ((opacity (and (string-match-p "\\`[0-9]+\\'" input)
+                          (string-to-number input))))
+        (unless (and opacity (<= opacity 100))
+          (user-error "Opacity must be a whole number from 0 to 100"))
+        (set-frame-parameter nil 'alpha-background opacity)))))
+
 (defun ax/git-count-commits ()
   "Show how many commits HEAD has."
   (interactive)
