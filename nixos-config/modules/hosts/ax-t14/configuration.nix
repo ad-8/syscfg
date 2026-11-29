@@ -7,6 +7,7 @@ in
   flake.nixosConfigurations.ax-t14 = inputs.nixpkgs-stable.lib.nixosSystem {
     modules = with modules.nixos; [
       # foundation
+      agenix
       core
       home-manager
 
