@@ -1,7 +1,7 @@
 #!/bin/sh
-# Usage: switch_theme.sh [theme]
-# Without args, opens rofi picker. With arg, switches directly.
-# FreeBSD port of scripts/bb/switch_theme.clj: only the laptop's apps, flat picker only.
+# Usage: switch_theme.sh [--groups | theme]
+# Without args, opens the flat rofi picker. With a theme, switches directly.
+# FreeBSD port of scripts/bb/switch_theme.clj for the laptop's apps.
 
 T=$HOME/syscfg/themes
 C=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -56,7 +56,7 @@ reload_waybar() {
 which_key() {
     src=$T/$theme/wlr-which-key.yaml dest=$C/wlr-which-key/config.yaml
     for f in "$src" "$MENU"; do [ -e "$f" ] || { missing "$f"; rc=1; return 1; }; done
-    mkdir -p "${dest%/*}" && { cat "$src"; echo; cat "$MENU"; } >"$dest.tmp" && mv -f "$dest.tmp" "$dest" ||
+    mkdir -p "${dest%/*}" && { cat "$src" && echo && cat "$MENU"; } >"$dest.tmp" && mv -f "$dest.tmp" "$dest" ||
         { rm -f "$dest.tmp"; rc=1; return 1; }
 }
 
@@ -81,13 +81,71 @@ mango_theme() {
         { rm -f "$dest.tmp"; rc=1; return 1; }
 }
 
-theme=$1
-if [ -z "$theme" ]; then
-    list=$(for d in "$T"/*/; do d=${d%/}; case ${d##*/} in _*) continue ;; esac; echo "${d##*/}"; done)
-    n=$(printf '%s\n' "$list" | wc -l | tr -d ' ')
-    theme=$(printf '%s\n' "$list" | rofi -dmenu -l "$n" -p "select theme ($n): " -theme picker)
-    [ -z "$theme" ] && exit 0
-fi
+pick_theme_grouped() {
+    # Keep the categories in sync with scripts/bb/switch_theme.clj.
+    rows='── dark ──
+ayu-dark
+catppuccin-frappe
+catppuccin-macchiato
+catppuccin-mocha
+dracula
+everforest-dark
+gotham
+gruvbox-dark
+lumon
+modus-vivendi
+nord
+nova
+osaka-jade
+solarized-dark
+solarized-selenized-dark
+tokyo-night
+winter-is-coming
+zenburn
+── light ──
+catppuccin-latte
+doric-oak
+gruvbox-light
+modus-operandi
+nord-light
+solarized-light
+── muted ──
+doric-walnut
+doric-water
+── neon ──
+laserwave
+tron-legacy
+── phosphor ──
+amber
+blue-phosphor
+matrix
+vantablack'
+    row_count=$(printf '%s\n' "$rows" | awk 'END { print NR }')
+    theme_count=$(printf '%s\n' "$rows" | awk '!/^── / { count++ } END { print count }')
+
+    while selection=$(printf '%s\n' "$rows" |
+        rofi -dmenu -l "$row_count" -p "select theme ($theme_count): " -theme picker); do
+        case $selection in
+            '── '*) continue ;;
+            '') return ;;
+        esac
+        if printf '%s\n' "$rows" | grep -Fqx -e "$selection"; then
+            printf '%s\n' "$selection"
+        fi
+        return
+    done
+}
+
+case $1 in
+    --groups) theme=$(pick_theme_grouped) ;;
+    '')
+        list=$(for d in "$T"/*/; do d=${d%/}; case ${d##*/} in _*) continue ;; esac; echo "${d##*/}"; done)
+        n=$(printf '%s\n' "$list" | wc -l | tr -d ' ')
+        theme=$(printf '%s\n' "$list" | rofi -dmenu -l "$n" -p "select theme ($n): " -theme picker)
+        ;;
+    *) theme=$1 ;;
+esac
+[ -z "$theme" ] && exit 0
 [ "${theme#_}" = "$theme" ] && [ -d "$T/$theme" ] || {
     echo "Unknown theme: $theme" >&2
     command -v notify-send >/dev/null && notify-send -u critical switch_theme "unknown theme: $theme"
