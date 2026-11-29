@@ -1001,7 +1001,8 @@ Fall back to `tmr-notification-notify' if notify-send is unavailable."
                           (string-to-number input))))
         (unless (and opacity (<= opacity 100))
           (user-error "Opacity must be a whole number from 0 to 100"))
-        (set-frame-parameter nil 'alpha-background opacity)))))
+        (set-frame-parameter nil 'alpha-background opacity)
+        (message "Background opacity set to %d%%" opacity)))))
 
 (defun ax/git-count-commits ()
   "Show how many commits HEAD has."
