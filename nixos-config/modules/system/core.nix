@@ -1,9 +1,11 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 
 {
   flake.modules.nixos.core =
     { pkgs, ... }:
     {
+      imports = [ config.flake.modules.nixos.nnn ];
+
       # TODO: remove once nixos stable ships babashka >= 1.13.219, likely with the 26.11 upgrade (needed by csm)
       nixpkgs.overlays = [
         (final: prev: {
@@ -56,7 +58,6 @@
         nh
         nil # Nix language server
         nixfmt
-        (nnn.override { withNerdIcons = true; })
         pciutils # lspci and more
         psmisc # provides killall
         ripgrep

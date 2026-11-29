@@ -60,6 +60,7 @@
     gtk
     mime
     mpv
+    nnn-preview
     pkgs-dev
     pkgs-extra
     pkgs-gui
