@@ -58,10 +58,11 @@ in
         ./_hardware-configuration.nix
       ];
 
-      # TODO: remove the emacs override once nixos stable ships emacs >= 31.1, likely with the 26.11 upgrade (fixes the save-place tramp error)
+      # TODO: use stable's PGTK build once it ships Emacs 31.1 or newer.
+      # Emacs 31.1 fixes the save-place TRAMP error, and PGTK provides native Wayland support.
       nixpkgs.overlays = [
         (final: prev: {
-          emacs = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.emacs;
+          emacs = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.emacs31-pgtk;
         })
       ];
 
