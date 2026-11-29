@@ -1,5 +1,10 @@
 {
-  flake.modules.homeManager.swappy = {
+  flake.modules.homeManager.screenshots = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      grim
+      slurp
+    ];
+
     programs.swappy = {
       enable = true;
       settings = {

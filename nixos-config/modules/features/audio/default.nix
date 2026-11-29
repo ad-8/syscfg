@@ -10,4 +10,12 @@
       pulse.enable = true;
     };
   };
+
+  flake.modules.homeManager.audio = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      pavucontrol
+      playerctl
+      wiremix
+    ];
+  };
 }

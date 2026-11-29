@@ -12,7 +12,6 @@
         keepassxc
         libreoffice-fresh
         mousepad
-        pavucontrol
         picard
         pika-backup
         protonmail-bridge-gui

@@ -6,7 +6,6 @@ in
 {
   flake.modules.nixos.mango =
     {
-      config,
       lib,
       pkgs,
       modulesPath,
@@ -15,7 +14,9 @@ in
     {
       imports = [
         inputs.mangowm.nixosModules.mango
+        modules.nixos.display-lighting
         modules.nixos.home-manager
+        modules.nixos.screen-lock
       ];
 
       config = lib.mkMerge [
@@ -38,21 +39,7 @@ in
             chooser_cmd = "${lib.getExe pkgs.rofi} -dmenu -p share";
           };
 
-          # https://wiki.nixos.org/wiki/Backlight
-          hardware.i2c.enable = true;
-          users.users.ax.extraGroups = [
-            config.hardware.i2c.group
-          ];
-          # brillo replaces light (removed from nixpkgs in 26.05, unmaintained upstream);
-          # same udev + video-group model, no setuid. licht.clj calls `brillo` now.
-          hardware.brillo.enable = true;
-
-          environment.systemPackages = with pkgs; [
-            gammastep
-            swayidle
-            wlopm
-            wlr-randr
-          ];
+          environment.systemPackages = [ pkgs.wlr-randr ];
         }
 
         (import (modulesPath + "/programs/wayland/wayland-session.nix") {
@@ -65,6 +52,13 @@ in
   flake.modules.homeManager.mango =
     { pkgs, ... }:
     {
+      imports = with modules.homeManager; [
+        display-lighting
+        foot
+        screen-lock
+        screenshots
+      ];
+
       xdg.configFile = {
         "mango/config.conf".source = ./mango/config.conf;
 
@@ -82,18 +76,12 @@ in
 
       home.packages = with pkgs; [
         bluetui
-        ddcutil
         dunst
-        grim
         libnotify
         networkmanagerapplet
-        playerctl
         rofi
-        slurp
         swaybg
-        swaylock
         waybar
-        wiremix
         wl-clipboard
         wlr-which-key
       ];

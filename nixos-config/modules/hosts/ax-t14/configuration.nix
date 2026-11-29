@@ -28,6 +28,7 @@ in
       {
         home-manager.users.ax.imports = with modules.homeManager; [
           workstation
+          audio
           mango
           restic
         ];

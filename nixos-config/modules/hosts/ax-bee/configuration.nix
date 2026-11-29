@@ -37,6 +37,7 @@ in
       {
         home-manager.users.ax.imports = with modules.homeManager; [
           workstation
+          audio
           mango
           gaming
           mu4e

@@ -59,7 +59,6 @@
     emacs
     fastfetch
     fish
-    foot
     git
     gtk
     mime
@@ -68,7 +67,6 @@
     pkgs-extra
     pkgs-gui
     starship
-    swappy
     swayimg
     tealdeer
     tmux
