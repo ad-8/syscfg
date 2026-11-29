@@ -4,6 +4,12 @@
   flake.modules.nixos.workstation =
     { pkgs, ... }:
     {
+      imports = with config.flake.modules.nixos; [
+        auth-agent
+        bluetooth
+        file-manager
+      ];
+
       networking.networkmanager.enable = true;
 
       # https://wiki.nixos.org/wiki/WireGuard#wg-quick_issues_with_NetworkManager
@@ -12,7 +18,6 @@
       networking.networkmanager.dns = "systemd-resolved";
       services.resolved.enable = true;
 
-      security.polkit.enable = true;
       services.gnome.gnome-keyring.enable = true;
       # seahorse is a GUI to manage secrets.
       # Make sure make 'Login' the default keyring, so it gets unlocked automatically
@@ -22,19 +27,11 @@
       programs.seahorse.enable = true;
 
       programs.java.enable = true;
-      # https://wiki.nixos.org/wiki/Thunar
-      programs.thunar.enable = true;
-      programs.xfconf.enable = true;
-      services.gvfs.enable = true; # Mount, trash, and other functionalities
-      services.tumbler.enable = true; # Thumbnail support for images
       # -------------------------------------
       fonts.packages = with pkgs; [
         nerd-fonts.hack
       ];
       # -------------------------------------
-
-      hardware.bluetooth.enable = true;
-      services.blueman.enable = true; # provides blueman-applet and blueman-manager
 
       environment.systemPackages = with pkgs; [
         ffmpeg-full

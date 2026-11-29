@@ -53,6 +53,7 @@ in
     { pkgs, ... }:
     {
       imports = with modules.homeManager; [
+        bluetooth
         display-lighting
         foot
         screen-lock
@@ -75,7 +76,6 @@ in
       };
 
       home.packages = with pkgs; [
-        bluetui
         dunst
         libnotify
         networkmanagerapplet

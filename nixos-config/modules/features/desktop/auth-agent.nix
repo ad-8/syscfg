@@ -1,4 +1,8 @@
 {
+  flake.modules.nixos.auth-agent = {
+    security.polkit.enable = true;
+  };
+
   flake.modules.homeManager.auth-agent =
     { pkgs, ... }:
     {
