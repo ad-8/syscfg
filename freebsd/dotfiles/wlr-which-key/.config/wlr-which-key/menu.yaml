@@ -38,7 +38,7 @@ menu:
         cmd: $HOME/syscfg/freebsd/scripts/licht.sh
       - key: "t"
         desc: theme
-        cmd: $HOME/syscfg/freebsd/scripts/switch_theme.sh
+        cmd: $HOME/syscfg/freebsd/scripts/switch_theme.sh --groups
 
   - key: "n"
     desc: Network ...
