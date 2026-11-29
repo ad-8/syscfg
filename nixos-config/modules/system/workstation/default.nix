@@ -49,7 +49,8 @@
     git
     gtk
     mime
-    mpv
+    # TODO blocked rebuilt on 2026-11-29 (The failure is in rusty-v8, a dependency of Deno, which yt-dlp pulls in ...)
+    # mpv
     nnn-preview
     pkgs-dev
     pkgs-extra
