@@ -1,0 +1,4 @@
+/* Blue Phosphor for Dillo: page text and link colors */
+body { color: #0099ff; }
+a:link { color: #0099ff; }
+a:visited { color: #1b74bc; }

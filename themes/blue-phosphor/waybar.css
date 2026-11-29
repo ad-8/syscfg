@@ -1,0 +1,178 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: HackNerdFont;
+    font-size: 11px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(17, 17, 17, 1);
+    border-bottom: 0px solid rgba(27, 48, 68, 0.5);
+    color: #1b74bc;
+}
+
+tooltip {
+  background: rgba(27, 48, 68, 0.9);
+  border: 1px solid rgba(27, 116, 188, 0.5);
+}
+tooltip label {
+  color: #0099ff;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background: transparent;
+    color: #1b74bc;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button.focused {
+    background: #1b3044;
+    border-bottom: 3px solid #0099ff;
+}
+
+#workspaces button.active {
+    background-color: #0099ff;
+    color: #111111;
+    border-radius: 3px;
+}
+
+#mode, #clock, #battery {
+    padding: 0 10px;
+}
+
+#mode {
+    background: #0099ff;
+    border-bottom: 3px solid #0099ff;
+    color: #111111;
+}
+
+#clock {
+    color: #0099ff;
+}
+
+#battery {
+    color: #1b74bc;
+}
+
+#battery.charging {
+    color: #111111;
+    background-color: #0099ff;
+}
+
+@keyframes blink {
+    to {
+        background-color: #1b3044;
+        color: #0099ff;
+    }
+}
+
+#battery.warning:not(.charging) {
+    background: #0099ff;
+    color: #111111;
+}
+
+#battery.critical:not(.charging) {
+    background: #0099ff;
+    color: #111111;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#cpu {
+    color: #1b74bc;
+}
+
+#custom-vpn {
+    color: #1b74bc;
+}
+
+#custom-vpn.down {
+    background-color: #0099ff;
+    color: #111111;
+}
+
+#custom-net.down {
+    background-color: #0099ff;
+    color: #111111;
+}
+
+#custom-cpu {
+    color: #1b74bc;
+}
+#custom-cpu.warn {
+    color: #0099ff;
+}
+#custom-cpu.crit {
+    background-color: #0099ff;
+    color: #111111;
+}
+
+#custom-disk {
+    color: #1b74bc;
+}
+#custom-disk.low {
+    background-color: #0099ff;
+    color: #111111;
+}
+#custom-memory {
+    color: #1b74bc;
+}
+#custom-memory.low {
+    background-color: #0099ff;
+    color: #111111;
+}
+#custom-date {
+    color: #1b74bc;
+}
+#custom-weather {
+    color: #1b74bc;
+}
+#custom-music-info {
+    color: #1b74bc;
+}
+
+#window {
+    margin-left: 8px;
+}
+
+#custom-licht {
+    color: #1b74bc;
+}
+#custom-notification-status {
+    color: #0099ff;
+}
+#pulseaudio {
+    color: #1b74bc;
+}
+
+#workspaces button.empty:not(.focused):not(.active) {
+    color: #1b3044;
+}
+
+#custom-snowflake {
+    color: #1b74bc;
+    font-size: 15px;
+    font-weight: bold;
+}
+menu {
+    border-radius: 15px;
+    background: #1b3044;
+    color: #0099ff;
+}
+menuitem {
+    border-radius: 15px;
+}
+
+#custom-sep2b {
+    color: #1b74bc;
+}
+
+#custom-timer {
+    color: #0099ff;
+    font-weight: bold;
+}

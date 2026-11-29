@@ -14,6 +14,7 @@ separate rows here.
 | catppuccin-latte           | latte                 | catppuccin/catppuccin                            | https://github.com/catppuccin/catppuccin and catppuccin/emacs (MELPA) for emacs              |
 | catppuccin-macchiato       | macchiato             | catppuccin/catppuccin                            | https://github.com/catppuccin/catppuccin and catppuccin/emacs (MELPA) for emacs              |
 | catppuccin-mocha           | mocha                 | catppuccin/catppuccin                            | https://github.com/catppuccin/catppuccin and catppuccin/emacs (MELPA) for emacs              |
+| blue-phosphor              | Blue Phosphor         | krueger71/crt-themes (`504af8a`)                  | https://github.com/krueger71/crt-themes                                                      |
 | doric-oak                  | —                     | protesilaos/doric-themes                         | https://github.com/protesilaos/doric-themes                                                  |
 | doric-walnut               | —                     | protesilaos/doric-themes                         | https://github.com/protesilaos/doric-themes                                                  |
 | doric-water                | —                     | protesilaos/doric-themes                         | https://github.com/protesilaos/doric-themes                                                  |
@@ -125,26 +126,26 @@ overrides for `'catppuccin` hit all four flavors.
 
 ## The phosphor group
 
-Monochrome CRTs came in three phosphor colours, and all three are in the
-catalog: green P1/P31 (`matrix`), amber P3 (`amber`), white P4
-(`vantablack`). Digital Equipment Corporation sold the VT220 (1983) with
-a choice of exactly those three. Other phosphors existed, but none of
-them were suited to text.
+Digital Equipment Corporation offered the VT220 in white, green, and
+amber. Its engineering drawings list P4 white, P31 green, and a P134
+amber assembly. Those colors are represented here by `vantablack`,
+`matrix`, and `amber`. [DEC assembly drawings](https://deramp.com/downloads/mfe_archive/011-Digital%20Equipment%20Corporation/25%20Terminals%20and%20Printers/VT200%20VT220%20VT240/VT220CR_Engineering_Drawings_1986.pdf)
 
-Dozens of phosphors were catalogued (P1, P3, P4, P11, …), each a different
-compound emitting a fixed colour — you pick a chemistry, not a hue. Only
-three suited continuous text. Green won on efficiency: the eye peaks near
-555 nm, so a green tube looks brightest for the same beam power. White was
-a hand-me-down from television, where volume made P4 cheap. Amber came
-last, sold on eye comfort. The rest failed for reading — blue (P11) looks
-dim and was used for exposing film, the long-persistence blends smear, red
-is inefficient.
+Blue also had a period precedent. In 1983, Langley–St. Clair advertised
+its B22G blue-phosphor replacement tube for computer displays.
+[Soft-View ad](https://colorcomputerarchive.com/repo/Documents/Magazines/80-US%20Journal/80-US%20Journal%20Vol.%206%20No.%204%20-%20April%201983.pdf)
 
 The foreground is the phosphor; the black background is just an unlit
 tube, which is why matrix and vantablack both sit on #000000. `amber`
 deviates with a warm near-black #140b05, inherited from vim-amber.
-`vantablack` fills the white slot but its greys are dead neutral
+`vantablack` fills the white slot but its grays are dead neutral
 (R=G=B throughout), so it reads as modern minimal rather than P4 paper-white.
+
+`blue-phosphor` ports the modern CRT Blue palette from krueger71/crt-themes. It uses
+`#0099ff` on `#111111`, with the upstream OKLab shades for surfaces
+(`#1b3044`), muted text (`#1f517e`), and secondary text (`#1b74bc`).
+Foot uses the upstream monochrome ANSI ramp. The desktop uses Amber's
+layouts and marks urgent states with the phosphor color or reverse video.
 
 ## Dillo
 
@@ -204,9 +205,9 @@ text on dark), and `YES` (plain white) was too bright, so dark themes use
 a "paper" shade: the theme's brightest text color, darkened toward its
 background until it reaches half luminance (8:1 for dark site text). A
 computed blend, not a palette color. Exceptions: solarized-dark uses its
-`base1` `93a1a1` as is (already dimmer); matrix and amber use the neutral
-grey `bcbcbc` that vantablack and modus-vivendi also get, because a green
-paper hides green links and amber's is loud orange. Light themes replace
+`base1` `93a1a1` as is (already dimmer). Matrix, amber, and blue-phosphor use the
+neutral gray `bcbcbc` that vantablack and modus-vivendi also get, so the
+paper stays distinct from colored links. Light themes replace
 white with their own background (modus-operandi's is white itself).
 
 Low contrast that comes from the upstream palette itself, kept: Solarized

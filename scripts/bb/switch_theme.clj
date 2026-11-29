@@ -19,7 +19,7 @@
                "nord-light" "solarized-light"}
    :muted    #{"doric-walnut" "doric-water"}
    :neon     #{"laserwave" "tron-legacy"}
-   :phosphor #{"amber" "matrix" "vantablack"}})
+   :phosphor #{"amber" "blue-phosphor" "matrix" "vantablack"}})
 
 (defn foot-osc
   "Builds OSC escape sequences from a foot theme file to set terminal foreground, background, cursor, and palette colors."
