@@ -8,6 +8,7 @@
         auth-agent
         bluetooth
         file-manager
+        secret-service
       ];
 
       networking.networkmanager.enable = true;
@@ -18,14 +19,6 @@
       networking.networkmanager.dns = "systemd-resolved";
       services.resolved.enable = true;
 
-      services.gnome.gnome-keyring.enable = true;
-      # seahorse is a GUI to manage secrets.
-      # Make sure make 'Login' the default keyring, so it gets unlocked automatically
-      # (now works from the TTY, no display manager).
-      # 'Default keyring' was set as default before, and after reboot, the keyring had to be manually unlocked ...
-      # Also, apparently, the passwd for the 'Login' keyring and the user passwd should match.
-      programs.seahorse.enable = true;
-
       programs.java.enable = true;
       # -------------------------------------
       fonts.packages = with pkgs; [
@@ -33,10 +26,7 @@
       ];
       # -------------------------------------
 
-      environment.systemPackages = with pkgs; [
-        ffmpeg-full
-        libsecret
-      ];
+      environment.systemPackages = [ pkgs.ffmpeg-full ];
 
       programs.direnv.enable = true;
 
@@ -47,7 +37,7 @@
       # networking.firewall.allowedUDPPorts = [ ... ];
     };
 
-  # megasync, qt and secret-service exist as features but are off on purpose
+  # The Home Manager modules for megasync, qt, and secret-service are off on purpose.
   flake.modules.homeManager.workstation.imports = with config.flake.modules.homeManager; [
     auth-agent
     btop
