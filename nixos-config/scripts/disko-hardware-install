@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+[[ $# == 1 && $1 =~ ^[a-zA-Z0-9_-]+$ ]] || fail "Usage: $0 HOST"
+host=$1
+(( EUID == 0 )) || fail "Run this installer with sudo."
+config_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+flake="path:$config_dir"
+nix_cmd=(nix --extra-experimental-features 'nix-command flakes')
+
+efi=/sys/firmware/efi/efivars
+efi_options=$(findmnt --noheadings --raw --mountpoint "$efi" --types efivarfs \
+    --output VFS-OPTIONS,FS-OPTIONS) || fail "Boot in UEFI mode with efivarfs mounted."
+read -r vfs_options fs_options <<< "$efi_options"
+[[ ,$vfs_options, == *,rw,* && ,$fs_options, == *,rw,* ]] ||
+    fail "The efivarfs mount must be writable."
+
+target="$flake#nixosConfigurations.$host.config"
+disk_id=$("${nix_cmd[@]}" eval --raw "$target.disko.devices.disk.main.device")
+[[ $disk_id == /dev/disk/by-id/* && -b $disk_id ]] ||
+    fail "The configured disk must resolve through /dev/disk/by-id: $disk_id"
+[[ $(lsblk -dn -o TYPE -- "$disk_id") == disk ]] ||
+    fail "The configured alias must resolve to a whole disk: $disk_id"
+"${nix_cmd[@]}" eval --raw "$target.system.build.toplevel.drvPath"
+printf '\nSelected disk: %s\n' "$disk_id"
+lsblk -d -o PATH,SIZE,MODEL,SERIAL,TYPE -- "$disk_id"
+
+mappings=$(dmsetup info --columns --noheadings -o name) ||
+    fail "Could not determine device-mapper state."
+while read -r mapping; do
+    case "$mapping" in
+        cryptroot|cryptswap) fail "Device-mapper name already in use: $mapping" ;;
+    esac
+done <<< "$mappings"
+
+exec "${nix_cmd[@]}" run 'github:nix-community/disko/b4b178f363e2e301a6137d734414b1c0182690aa#disko' \
+    -- --mode destroy,format,mount --flake "$flake#$host"

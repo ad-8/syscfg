@@ -2,9 +2,7 @@
 
 let
   modules = config.flake.modules;
-in
-{
-  flake.nixosConfigurations.ax-bee = inputs.nixpkgs-stable.lib.nixosSystem {
+  mkBee = storage: inputs.nixpkgs-stable.lib.nixosSystem {
     modules = with modules.nixos; [
       # foundation
       agenix
@@ -51,8 +49,20 @@ in
           gleam
         ];
       }
-    ];
+    ] ++ storage;
   };
+in
+{
+  flake.nixosConfigurations.ax-bee = mkBee [ ./_legacy-storage.nix ];
+  flake.nixosConfigurations.ax-bee-disko = mkBee [
+    inputs.disko.nixosModules.disko
+    (import ../../base/_disk-layout.nix {
+      device = "/dev/disk/by-id/nvme-eui.6479a79c1a303a26";
+      encrypted = true;
+      swapSize = "9G";
+    })
+    ../../base/_encrypted-swap-boot.nix
+  ];
 
   flake.modules.nixos.ax-bee = {
     imports = [
@@ -67,8 +77,6 @@ in
       })
     ];
 
-    boot.initrd.luks.devices."luks-1101d87b-2380-4455-a516-1dda026f32e3".device =
-      "/dev/disk/by-uuid/1101d87b-2380-4455-a516-1dda026f32e3";
     networking.hostName = "ax-bee";
     networking.networkmanager.wifi.powersave = false;
 

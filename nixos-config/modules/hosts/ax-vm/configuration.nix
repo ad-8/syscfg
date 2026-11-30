@@ -39,9 +39,10 @@ let
       }
     ] ++ hardware;
   };
-  mkDiskoVm = encrypted: mkVm [
+  mkDiskoVm = encrypted: swapSize: mkVm [
     inputs.disko.nixosModules.disko
-    (import ./_disk-layout.nix { inherit encrypted; })
+    (import ../../base/_disk-layout.nix { device = if swapSize == null then "/dev/vda" else "/dev/disk/by-id/virtio-disko-hardware-test"; inherit encrypted swapSize; })
+    (if swapSize == null then {} else import ../../base/_encrypted-swap-boot.nix)
     ({ modulesPath, ... }: {
       imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
     })
@@ -49,8 +50,9 @@ let
 in
 {
   flake.nixosConfigurations.ax-vm = mkVm [ ./_hardware-configuration.nix ];
-  flake.nixosConfigurations.ax-vm-disko = mkDiskoVm false;
-  flake.nixosConfigurations.ax-vm-disko-encrypted = mkDiskoVm true;
+  flake.nixosConfigurations.ax-vm-disko = mkDiskoVm false null;
+  flake.nixosConfigurations.ax-vm-disko-encrypted = mkDiskoVm true null;
+  flake.nixosConfigurations.ax-vm-disko-hardware-test = mkDiskoVm true "9G";
 
   flake.modules.nixos.ax-vm =
     { pkgs, ... }:
