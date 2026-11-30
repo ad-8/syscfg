@@ -25,7 +25,9 @@ in
           imports = with modules.homeManager; [
             emacs
             fastfetch
+            fish
             git
+            nnn-preview
             starship
             tmux
             vim
