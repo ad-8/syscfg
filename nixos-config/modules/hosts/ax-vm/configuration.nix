@@ -2,9 +2,7 @@
 
 let
   modules = config.flake.modules;
-in
-{
-  flake.nixosConfigurations.ax-vm = inputs.nixpkgs-stable.lib.nixosSystem {
+  mkVm = hardware: inputs.nixpkgs-stable.lib.nixosSystem {
     system = "x86_64-linux";
     modules = with modules.nixos; [
       # foundation
@@ -39,17 +37,24 @@ in
           ];
         };
       }
-    ];
+    ] ++ hardware;
   };
+in
+{
+  flake.nixosConfigurations.ax-vm = mkVm [ ./_hardware-configuration.nix ];
+
+  flake.nixosConfigurations.ax-vm-disko = mkVm [
+    inputs.disko.nixosModules.disko
+    ./_disk-layout.nix
+    ({ modulesPath, ... }: {
+      imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+    })
+  ];
 
   flake.modules.nixos.ax-vm =
     { pkgs, ... }:
 
     {
-      imports = [
-        ./_hardware-configuration.nix
-      ];
-
       services.qemuGuest.enable = true;
 
       # kept from when ax-vm had home-manager's gtk settings (dconf writes); likely unneeded since 4976ee47
