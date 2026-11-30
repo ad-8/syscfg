@@ -153,8 +153,8 @@ fish_add_path ~/.local/bin
 
 alias e "emacsclient -nw"
 alias v vim
-alias l 'eza -l --group-directories-first --icons'
-alias lll 'eza -al --group-directories-first --icons'
+alias l 'eza -l --group-directories-first --icons=auto'
+alias lll 'eza -al --group-directories-first --icons=auto'
 alias x '/usr/bin/env bb ~/x/x.clj'
 alias s s-rs
 alias sj 'java -jar $HOME/my/code/clojure/strava/target/uberjar/strava-0.1.0-SNAPSHOT-standalone.jar'
