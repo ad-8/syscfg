@@ -26,6 +26,7 @@ in
       openssh
       printing
       virtman
+      wireguard
       zfs
 
       firefox
@@ -44,6 +45,7 @@ in
           mu4e
           strawberry
           restic
+          wireguard
           rust
           gleam
         ];

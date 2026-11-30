@@ -87,23 +87,9 @@
       # ensure the client has the necessary NFS utilities installed
       boot.supportedFilesystems = [ "nfs" ];
 
-      security.sudo = {
-        extraConfig = ''
-          Defaults timestamp_timeout=30
-        '';
-        extraRules = [
-          {
-            users = [ "ax" ];
-            commands = [
-              {
-                # TODO apparently installing wg-quick as *system* pkg and using that path is more stable
-                command = "/etc/profiles/per-user/ax/bin/wg-quick";
-                options = [ "NOPASSWD" ];
-              }
-            ];
-          }
-        ];
-      };
+      security.sudo.extraConfig = ''
+        Defaults timestamp_timeout=30
+      '';
 
       # verify with `systemctl [--user] show | grep 10s`
       systemd.settings.Manager = {

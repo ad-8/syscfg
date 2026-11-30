@@ -8,7 +8,6 @@
         pdftk
         steam-run
         unzip
-        wireguard-tools
       ];
     };
 }

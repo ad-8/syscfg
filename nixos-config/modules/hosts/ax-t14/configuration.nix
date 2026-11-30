@@ -20,6 +20,7 @@ in
       emacs
       syncthing
       keyd
+      wireguard
       zfs
       firefox
       restic
@@ -32,6 +33,7 @@ in
           audio
           mango
           restic
+          wireguard
         ];
       }
     ];
