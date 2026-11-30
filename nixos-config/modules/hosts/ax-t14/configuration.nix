@@ -9,6 +9,7 @@ in
       # foundation
       agenix
       core
+      babashka
       home-manager
 
       # role
