@@ -39,17 +39,18 @@ let
       }
     ] ++ hardware;
   };
-in
-{
-  flake.nixosConfigurations.ax-vm = mkVm [ ./_hardware-configuration.nix ];
-
-  flake.nixosConfigurations.ax-vm-disko = mkVm [
+  mkDiskoVm = encrypted: mkVm [
     inputs.disko.nixosModules.disko
-    ./_disk-layout.nix
+    (import ./_disk-layout.nix { inherit encrypted; })
     ({ modulesPath, ... }: {
       imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
     })
   ];
+in
+{
+  flake.nixosConfigurations.ax-vm = mkVm [ ./_hardware-configuration.nix ];
+  flake.nixosConfigurations.ax-vm-disko = mkDiskoVm false;
+  flake.nixosConfigurations.ax-vm-disko-encrypted = mkDiskoVm true;
 
   flake.modules.nixos.ax-vm =
     { pkgs, ... }:

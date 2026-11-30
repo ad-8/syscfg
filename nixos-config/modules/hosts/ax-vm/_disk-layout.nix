@@ -1,3 +1,12 @@
+{ encrypted }:
+
+let
+  rootFileSystem = {
+    type = "filesystem";
+    format = "ext4";
+    mountpoint = "/";
+  };
+in
 {
   disko.devices.disk.main = {
     type = "disk";
@@ -20,11 +29,17 @@
         };
         root = {
           size = "100%";
-          content = {
-            type = "filesystem";
-            format = "ext4";
-            mountpoint = "/";
-          };
+          content =
+            if encrypted then
+              {
+                type = "luks";
+                name = "cryptroot";
+                askPassword = true;
+                extraFormatArgs = [ "--type luks2" ];
+                content = rootFileSystem;
+              }
+            else
+              rootFileSystem;
         };
       };
     };
