@@ -3,6 +3,6 @@
     { pkgs, ... }:
     {
       home.packages = [ pkgs.vim ];
-      home.file.".vimrc".source = ./vim/vimrc;
+      home.file.".vimrc".source = ./vimrc;
     };
 }
