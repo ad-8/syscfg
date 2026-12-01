@@ -11,7 +11,7 @@ in
     hardware.i2c.enable = true;
     users.users.ax.extraGroups = [ config.hardware.i2c.group ];
 
-    # Brillo replaces light, which was removed from Nixpkgs in 26.05.
+    # licht.clj calls `brillo`.
     hardware.brillo.enable = true;
 
     environment.systemPackages = [ pkgs.gammastep ];

@@ -9,6 +9,7 @@
         users = [ "ax" ];
         commands = [
           {
+            # TODO apparently installing wg-quick as *system* pkg and using that path is more stable
             command = "/etc/profiles/per-user/ax/bin/wg-quick";
             options = [ "NOPASSWD" ];
           }
