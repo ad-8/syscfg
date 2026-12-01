@@ -46,8 +46,9 @@ determine the exact padding."
    (base8       fg)
    (grey        base5)
 
-   ;; Doom names semantic roles after hues. All use the blue ramp here.
-   (red         bright-fg)
+   ;; Doom names semantic roles after hues. All use the blue ramp here except
+   ;; red: xterm 203, the one hue for errors and deletions.
+   (red         '("#ff5f5f" "#ff5f5f" "brightred"))
    (orange      fg)
    (green       fg)
    (teal        fg-dim)
@@ -75,21 +76,22 @@ determine the exact padding."
    (variables     secondary)
    (numbers       secondary)
    (region        base2)
-   (error         fg)
-   (warning       fg)
+   (error         red)
+   (warning       fg-dim)
    (success       fg)
    (vc-modified   fg-dim)
    (vc-added      fg)
-   (vc-deleted    fg-dim)
+   (vc-deleted    red)
 
    (hidden        bg)
    ;; Quieter OKLab blends keep dim text legible on tinted surfaces.
    (tint          '("#131518" "#121212" "black"))
    (tint-strong   base2)
-   (tint-deleted  bg-alt)
    (string-bg    '("#182633" "#262626" "black"))
-   (diff-delete  '("#ff5f6d" "#ff5f5f" "brightred"))
-   (diff-delete-bg '("#451622" "#5f0000" "black"))
+   (diff-delete  red)
+   ;; 25% OKLab step from bg toward red, like base2 toward fg.
+   (diff-delete-bg '("#452523" "#5f0000" "black"))
+   (tint-deleted  diff-delete-bg)
    (-modeline-pad
     (when ax-blue-phosphor-padded-modeline
       (if (integerp ax-blue-phosphor-padded-modeline) ax-blue-phosphor-padded-modeline 4)))
@@ -100,12 +102,12 @@ determine the exact padding."
    (modeline-bg-inactive (if ax-blue-phosphor-brighter-modeline bright-fg fg-dim))
    (modeline-bg-inactive-l modeline-bg-inactive)
 
-   (ansi-red            '("#1e6098" "#005f87" "blue"))
+   (ansi-red            red)
    (ansi-yellow         '("#1289e2" "#0087d7" "brightblue"))
    (ansi-blue           '("#1f5686" "#005f87" "blue"))
    (ansi-magenta        '("#1d6aaa" "#005faf" "brightblue"))
    (ansi-cyan           '("#177ecf" "#0087af" "brightblue"))
-   (ansi-bright-red     '("#1e65a1" "#005faf" "brightblue"))
+   (ansi-bright-red     red)
    (ansi-bright-green   '("#1979c6" "#0087af" "brightblue"))
    (ansi-bright-yellow  '("#0d8eec" "#0087ff" "brightcyan"))
    (ansi-bright-blue    '("#1f5b8f" "#005f87" "brightblue"))
@@ -169,6 +171,7 @@ determine the exact padding."
    (doom-modeline-highlight                 :inherit '(doom-modeline mode-line-highlight) :foreground bg :background fg-dim)
    (compilation-mode-line-exit              :inherit 'compilation-info :foreground bg)
    (compilation-mode-line-run               :inherit 'compilation-warning :foreground bg)
+   (compilation-mode-line-fail              :inherit 'compilation-error :foreground bg :background red)
    (lsp-modeline-code-actions-face          :inherit 'homoglyph :foreground bg)
    (lsp-modeline-code-actions-preferred-face :foreground bg :weight 'bold)
 
@@ -220,7 +223,7 @@ determine the exact padding."
    (magit-diff-removed-highlight :foreground diff-delete :background diff-delete-bg :weight 'bold :extend t)
    (magit-diff-hunk-heading-highlight :foreground fg :background tint-strong :overline secondary :extend t)
    (diff-added   :foreground fg :background tint :extend t)
-   (diff-removed :foreground fg-dim :background tint :extend t)
+   (diff-removed :foreground diff-delete :background diff-delete-bg :extend t)
    (diff-refine-removed :foreground bg :background diff-delete :inverse-video nil)
    (magit-diff-hunk-heading           :foreground fg-dim :background bg :overline fg-dim :extend t)
    (magit-diff-hunk-heading-selection :extend t :inherit 'magit-diff-hunk-heading-highlight :background fg :foreground bg)
@@ -339,11 +342,11 @@ determine the exact padding."
    (org-habit-clear-face          :background fg :foreground bg)
    (org-habit-clear-future-face   :background tint-strong :foreground fg)
    (org-habit-ready-face          :background "forestgreen" :foreground bg)
-   (org-habit-ready-future-face   :background "darkgreen" :foreground fg)
+   (org-habit-ready-future-face   :background (doom-blend "#228b22" bg-alt 0.3) :foreground fg)
    (org-habit-alert-face          :background "gold" :foreground bg)
-   (org-habit-alert-future-face   :background "darkgoldenrod" :foreground bg)
-   (org-habit-overdue-face        :background "firebrick" :foreground "white")
-   (org-habit-overdue-future-face :background "darkred" :foreground "white")
+   (org-habit-alert-future-face   :background (doom-blend "#ffd700" bg-alt 0.3) :foreground bg)
+   (org-habit-overdue-face        :background red :foreground bg)
+   (org-habit-overdue-future-face :background diff-delete-bg :foreground red)
 
    ;; org-modern
    (org-modern-date-active         :inherit 'org-modern-label :background tint :foreground fg)
@@ -391,8 +394,8 @@ determine the exact padding."
    (tab-bar                :foreground fg :background bg)
    (tab-bar-tab            :foreground bg :background fg)
    (tab-bar-tab-inactive   :foreground fg :background tint-strong)
-   (error                  :foreground fg :weight 'bold :underline t)
-   (warning                :foreground fg :underline t)
+   (error                  :foreground red :weight 'bold)
+   (warning                :foreground fg-dim)
    (success                :foreground fg :weight 'bold)
 
    ;; Elfeed search rows, header buttons, and article metadata.

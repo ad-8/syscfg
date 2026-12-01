@@ -69,12 +69,12 @@ tooltip label {
 }
 
 #battery.warning:not(.charging) {
-    background: #0099ff;
+    background: #ff5f5f;
     color: #111111;
 }
 
 #battery.critical:not(.charging) {
-    background: #0099ff;
+    background: #ff5f5f;
     color: #111111;
     animation-name: blink;
     animation-duration: 0.5s;
@@ -92,13 +92,11 @@ tooltip label {
 }
 
 #custom-vpn.down {
-    background-color: #0099ff;
-    color: #111111;
+    color: #ff5f5f;
 }
 
 #custom-net.down {
-    background-color: #0099ff;
-    color: #111111;
+    color: #ff5f5f;
 }
 
 #custom-cpu {
@@ -108,23 +106,20 @@ tooltip label {
     color: #0099ff;
 }
 #custom-cpu.crit {
-    background-color: #0099ff;
-    color: #111111;
+    color: #ff5f5f;
 }
 
 #custom-disk {
     color: #1b74bc;
 }
 #custom-disk.low {
-    background-color: #0099ff;
-    color: #111111;
+    color: #ff5f5f;
 }
 #custom-memory {
     color: #1b74bc;
 }
 #custom-memory.low {
-    background-color: #0099ff;
-    color: #111111;
+    color: #ff5f5f;
 }
 #custom-date {
     color: #1b74bc;

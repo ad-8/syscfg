@@ -144,8 +144,11 @@ deviates with a warm near-black #140b05, inherited from vim-amber.
 `blue-phosphor` ports the modern CRT Blue palette from krueger71/crt-themes. It uses
 `#0099ff` on `#111111`, with the upstream OKLab shades for surfaces
 (`#1b3044`), muted text (`#1f517e`), and secondary text (`#1b74bc`).
-Foot uses the upstream monochrome ANSI ramp. The desktop uses Amber's
-layouts and marks urgent states with the phosphor color or reverse video.
+Foot uses the upstream monochrome ANSI ramp, except red. Upstream has no
+red, so errors, deletions and urgent states use xterm 203 (`#ff5f5f`, which
+matches `#0099ff`'s OKLCH lightness), wherever Amber uses its red. Deletion
+and error backgrounds (`#452523`) are the 25% OKLab step from `#111111` toward
+it, the same step that gives `#1b3044`. The desktop uses Amber's layouts.
 
 ## Dillo
 

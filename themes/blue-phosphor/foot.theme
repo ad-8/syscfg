@@ -7,7 +7,7 @@ foreground=0099ff
 cursor=111111 0099ff
 
 regular0=111111
-regular1=1e6098
+regular1=ff5f5f
 regular2=1b74bc
 regular3=1289e2
 regular4=1f5686
@@ -16,7 +16,7 @@ regular6=177ecf
 regular7=0794f5
 
 bright0=1f517e
-bright1=1e65a1
+bright1=ff5f5f
 bright2=1979c6
 bright3=0d8eec
 bright4=1f5b8f
