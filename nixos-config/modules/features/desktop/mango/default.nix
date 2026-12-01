@@ -21,6 +21,8 @@ in
 
       config = lib.mkMerge [
         {
+          home-manager.sharedModules = [ modules.homeManager.mango ];
+
           programs.mango.enable = true;
 
           # replace stable waybar with master (pinned rev, see the waybar input in flake.nix) via overlay
@@ -53,10 +55,7 @@ in
     { pkgs, ... }:
     {
       imports = with modules.homeManager; [
-        bluetooth
-        display-lighting
         foot
-        screen-lock
         screenshots
       ];
 

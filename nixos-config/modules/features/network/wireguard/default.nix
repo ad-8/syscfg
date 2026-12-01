@@ -1,5 +1,9 @@
+{ config, ... }:
+
 {
   flake.modules.nixos.wireguard = {
+    home-manager.sharedModules = [ config.flake.modules.homeManager.wireguard ];
+
     security.sudo.extraRules = [
       {
         users = [ "ax" ];

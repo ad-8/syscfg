@@ -27,15 +27,6 @@ in
 
       # host
       ax-t14
-      {
-        home-manager.users.ax.imports = with modules.homeManager; [
-          workstation
-          audio
-          mango
-          restic
-          wireguard
-        ];
-      }
     ];
   };
 

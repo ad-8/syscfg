@@ -1,7 +1,11 @@
+{ config, ... }:
+
 {
   flake.modules.nixos.gaming =
     { pkgs, ... }:
     {
+      home-manager.sharedModules = [ config.flake.modules.homeManager.gaming ];
+
       programs.steam.enable = true;
       # heroic wiki recommends
       programs.gamescope.enable = true;

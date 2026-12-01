@@ -11,6 +11,8 @@
         secret-service
       ];
 
+      home-manager.sharedModules = [ config.flake.modules.homeManager.workstation ];
+
       networking.networkmanager.enable = true;
 
       # https://wiki.nixos.org/wiki/WireGuard#wg-quick_issues_with_NetworkManager
@@ -39,7 +41,6 @@
 
   # The Home Manager modules for megasync, qt, and secret-service are off on purpose.
   flake.modules.homeManager.workstation.imports = with config.flake.modules.homeManager; [
-    auth-agent
     btop
     clojure
     doom

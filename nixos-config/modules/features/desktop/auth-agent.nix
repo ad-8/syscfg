@@ -1,5 +1,9 @@
+{ config, ... }:
+
 {
   flake.modules.nixos.auth-agent = {
+    home-manager.sharedModules = [ config.flake.modules.homeManager.auth-agent ];
+
     security.polkit.enable = true;
   };
 

@@ -1,5 +1,9 @@
+{ config, ... }:
+
 {
   flake.modules.nixos.audio = {
+    home-manager.sharedModules = [ config.flake.modules.homeManager.audio ];
+
     # Enable sound with pipewire.
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
