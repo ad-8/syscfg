@@ -15,27 +15,18 @@ in
       audio
       emacs
 
-      # cli
-      btop
-
       # host
       ax-vm
       {
         home-manager.users.ax = { pkgs, ... }: {
           imports = with modules.homeManager; [
+            cli
             emacs
-            fastfetch
-            fish
-            git
             nnn-preview
-            starship
-            tmux
-            vim
           ];
 
           home.packages = with pkgs; [
             foot
-            tealdeer
           ];
         };
       }

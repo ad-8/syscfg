@@ -37,6 +37,9 @@ in
       # host
       ax-bee
       {
+        # Only Home Manager modules without a NixOS half go here. The features
+        # above add their own Home Manager half via home-manager.sharedModules
+        # (e.g. workstation brings fish, git, tmux, emacs, gtk, ...).
         home-manager.users.ax.imports = with modules.homeManager; [
           strawberry
           rust

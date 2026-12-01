@@ -33,14 +33,8 @@ in
       {
         home-manager.users.ax = { lib, ... }: {
           imports = with modules.homeManager; [
-            btop
+            cli
             doom
-            fastfetch
-            fish
-            git
-            starship
-            tmux
-            vim
           ];
           programs.starship.enableBashIntegration = lib.mkForce true;
         };

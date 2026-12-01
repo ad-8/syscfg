@@ -15,7 +15,6 @@ in
       imports = [
         inputs.mangowm.nixosModules.mango
         modules.nixos.display-lighting
-        modules.nixos.home-manager
         modules.nixos.screen-lock
       ];
 

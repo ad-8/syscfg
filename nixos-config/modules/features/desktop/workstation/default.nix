@@ -41,13 +41,10 @@
 
   # The Home Manager modules for megasync, qt, and secret-service are off on purpose.
   flake.modules.homeManager.workstation.imports = with config.flake.modules.homeManager; [
-    btop
+    cli
     clojure
     doom
     emacs
-    fastfetch
-    fish
-    git
     gtk
     mime
     # TODO blocked rebuilt on 2026-11-29 (The failure is in rusty-v8, a dependency of Deno, which yt-dlp pulls in ...)
@@ -56,11 +53,7 @@
     pkgs-dev
     pkgs-extra
     pkgs-gui
-    starship
     swayimg
-    tealdeer
-    tmux
-    vim
     webapps
   ];
 }
