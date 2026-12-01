@@ -119,6 +119,7 @@ tron-legacy
 amber
 blue-phosphor
 matrix
+smpte-blue
 vantablack'
     row_count=$(printf '%s\n' "$rows" | awk 'END { print NR }')
     theme_count=$(printf '%s\n' "$rows" | awk '!/^── / { count++ } END { print count }')

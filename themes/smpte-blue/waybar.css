@@ -1,0 +1,173 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: HackNerdFont;
+    font-size: 11px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(17, 17, 17, 1);
+    border-bottom: 0px solid rgba(17, 31, 69, 0.5);
+    color: #1329bc;
+}
+
+tooltip {
+  background: rgba(17, 31, 69, 0.9);
+  border: 1px solid rgba(19, 41, 188, 0.5);
+}
+tooltip label {
+  color: #1a22ff;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background: transparent;
+    color: #1329bc;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button.focused {
+    background: #111f45;
+    border-bottom: 3px solid #1a22ff;
+}
+
+#workspaces button.active {
+    background-color: #1a22ff;
+    color: #111111;
+    border-radius: 3px;
+}
+
+#mode, #clock, #battery {
+    padding: 0 10px;
+}
+
+#mode {
+    background: #1a22ff;
+    border-bottom: 3px solid #1a22ff;
+    color: #111111;
+}
+
+#clock {
+    color: #1a22ff;
+}
+
+#battery {
+    color: #1329bc;
+}
+
+#battery.charging {
+    color: #111111;
+    background-color: #1a22ff;
+}
+
+@keyframes blink {
+    to {
+        background-color: #111f45;
+        color: #1a22ff;
+    }
+}
+
+#battery.warning:not(.charging) {
+    background: #a91500;
+    color: #111111;
+}
+
+#battery.critical:not(.charging) {
+    background: #a91500;
+    color: #111111;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#cpu {
+    color: #1329bc;
+}
+
+#custom-vpn {
+    color: #1329bc;
+}
+
+#custom-vpn.down {
+    color: #a91500;
+}
+
+#custom-net.down {
+    color: #a91500;
+}
+
+#custom-cpu {
+    color: #1329bc;
+}
+#custom-cpu.warn {
+    color: #1a22ff;
+}
+#custom-cpu.crit {
+    color: #a91500;
+}
+
+#custom-disk {
+    color: #1329bc;
+}
+#custom-disk.low {
+    color: #a91500;
+}
+#custom-memory {
+    color: #1329bc;
+}
+#custom-memory.low {
+    color: #a91500;
+}
+#custom-date {
+    color: #1329bc;
+}
+#custom-weather {
+    color: #1329bc;
+}
+#custom-music-info {
+    color: #1329bc;
+}
+
+#window {
+    margin-left: 8px;
+}
+
+#custom-licht {
+    color: #1329bc;
+}
+#custom-notification-status {
+    color: #1a22ff;
+}
+#pulseaudio {
+    color: #1329bc;
+}
+
+#workspaces button.empty:not(.focused):not(.active) {
+    color: #11277f;
+}
+
+#custom-snowflake {
+    color: #1329bc;
+    font-size: 15px;
+    font-weight: bold;
+}
+menu {
+    border-radius: 15px;
+    background: #111f45;
+    color: #1a22ff;
+}
+menuitem {
+    border-radius: 15px;
+}
+
+#custom-sep2b {
+    color: #1329bc;
+}
+
+#custom-timer {
+    color: #1a22ff;
+    font-weight: bold;
+}

@@ -1,0 +1,25 @@
+# SMPTE Blue for foot
+# SMPTE-C blue phosphor; ANSI ramp = blue-phosphor's OKLab steps toward it.
+
+[colors-dark]
+background=111111
+foreground=1a22ff
+cursor=111111 1a22ff
+
+regular0=111111
+regular1=a91500
+regular2=1329bc
+regular3=1727e2
+regular4=112887
+regular5=122aab
+regular6=1529cf
+regular7=1924f5
+
+bright0=11277f
+bright1=a91500
+bright2=1429c6
+bright3=1826ec
+bright4=112990
+bright5=132ab3
+bright6=1628d9
+bright7=1a22ff

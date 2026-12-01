@@ -31,6 +31,7 @@ separate rows here.
 | nord-light                 | —                     | doom-nord-light (doom-themes)                    | https://github.com/doomemacs/themes                                                          |
 | nova                       | true-color            | doomemacs/themes (doom-nova)                     | https://github.com/doomemacs/themes/blob/master/themes/doom-nova-theme.el                    |
 | osaka-jade                 | —                     | Justikun/omarchy-osaka-jade-theme                | https://github.com/Justikun/omarchy-osaka-jade-theme                                         |
+| smpte-blue                 | —                     | SMPTE RP 145 (SMPTE-C primaries)                 | https://en.wikipedia.org/wiki/NTSC#SMPTE_C                                                   |
 | solarized-dark             | —                     | altercation/solarized                            | https://github.com/altercation/solarized                                                     |
 | solarized-light            | —                     | altercation/solarized                            | https://github.com/altercation/solarized                                                     |
 | solarized-selenized-dark   | dark                  | jan-warchol/selenized (`9a753d5`)                | https://github.com/jan-warchol/selenized and bbatsov/solarized-emacs (MELPA) for emacs       |
@@ -150,6 +151,14 @@ matches `#0099ff`'s OKLCH lightness), wherever Amber uses its red. Deletion
 and error backgrounds (`#452523`) are the 25% OKLab step from `#111111` toward
 it, the same step that gives `#1b3044`. The desktop uses Amber's layouts.
 
+`smpte-blue` is a mood theme on a measured CRT blue: the SMPTE-C blue
+phosphor (SMPTE RP 145, x 0.155 y 0.070), `#1a22ff`, on blue-phosphor's
+`#111111`. Every other shade is one of blue-phosphor's OKLab steps from
+`#111111` toward the phosphor (all of blue-phosphor's shades lie on that
+line, so the mapping is exact). Red is the SMPTE-C red phosphor (x 0.630
+y 0.340) dimmed to the blue's OKLCH lightness, `#a91500`, with the 25% step
+`#341914` for backgrounds. Text sits at about 2.4:1, on purpose.
+
 ## Dillo
 
 Two files per theme: `dillorc` (page background, browser chrome) and
@@ -208,9 +217,9 @@ text on dark), and `YES` (plain white) was too bright, so dark themes use
 a "paper" shade: the theme's brightest text color, darkened toward its
 background until it reaches half luminance (8:1 for dark site text). A
 computed blend, not a palette color. Exceptions: solarized-dark uses its
-`base1` `93a1a1` as is (already dimmer). Matrix, amber, and blue-phosphor use the
-neutral gray `bcbcbc` that vantablack and modus-vivendi also get, so the
-paper stays distinct from colored links. Light themes replace
+`base1` `93a1a1` as is (already dimmer). Matrix, amber, blue-phosphor, and
+smpte-blue use the neutral gray `bcbcbc` that vantablack and modus-vivendi
+also get, so the paper stays distinct from colored links. Light themes replace
 white with their own background (modus-operandi's is white itself).
 
 Low contrast that comes from the upstream palette itself, kept: Solarized

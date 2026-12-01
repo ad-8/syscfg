@@ -1,0 +1,4 @@
+/* SMPTE Blue for Dillo: page text and link colors */
+body { color: #1a22ff; }
+a:link { color: #1a22ff; }
+a:visited { color: #1329bc; }
