@@ -988,6 +988,8 @@ Fall back to `tmr-notification-notify' if notify-send is unavailable."
                      (start-process "wtype" nil "wtype" "-s" "350" "--" (buffer-string))
                      (delete-frame)))))
 
+(add-to-list 'default-frame-alist '(alpha-background . 87))
+
 (defvar vertico-preselect)
 
 (defun ax/set-background-opacity ()

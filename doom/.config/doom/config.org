@@ -1335,6 +1335,8 @@ https://thanosapollo.org/posts/use-emacs-everywhere/. Needs =wtype=.
 my custom functions, prefixed with =ax/= to find them effortlessly using =M-x=
 
 #+begin_src elisp
+(add-to-list 'default-frame-alist '(alpha-background . 87))
+
 (defvar vertico-preselect)
 
 (defun ax/set-background-opacity ()
