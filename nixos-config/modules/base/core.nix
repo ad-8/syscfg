@@ -6,10 +6,14 @@
     {
       imports = [ config.flake.modules.nixos.nnn ];
 
-      # TODO: remove once nixos stable ships babashka >= 1.13.219, likely with the 26.11 upgrade (needed by csm)
       nixpkgs.overlays = [
+        # TODO: remove once nixos stable ships babashka >= 1.13.219, likely with the 26.11 upgrade (needed by csm)
         (final: prev: {
           babashka = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.babashka;
+        })
+        # TODO: remove once stable deno is cached again (rusty-v8 fails to build, nixpkgs#596101); yt-dlp and mpv's wrapper use node instead
+        (final: prev: {
+          yt-dlp = prev.yt-dlp.override { jsRuntime = final.nodejs; };
         })
       ];
 
