@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   console.earlySetup = true;
-  boot.initrd.systemd.enable = true;
   boot.initrd.luks.devices = {
     cryptroot.crypttabExtraOpts = [ "password-cache=yes" ];
     cryptswap.crypttabExtraOpts = [ "password-cache=yes" ];

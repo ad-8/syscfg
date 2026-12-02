@@ -11,8 +11,12 @@ let
     mountpoint = "/";
   };
 in
-assert swapSize == null || builtins.match "/dev/disk/by-id/[^/]+" device != null
-  && builtins.match ".*-part[0-9]+" device == null;
+if swapSize != null && !encrypted then
+  throw "_disk-layout.nix: swap is always encrypted, so swapSize needs encrypted = true"
+else if swapSize != null && (builtins.match "/dev/disk/by-id/[^/]+" device == null
+  || builtins.match ".*-part[0-9]+" device != null) then
+  throw "_disk-layout.nix: swap layouts need a whole-disk /dev/disk/by-id path, got ${device}"
+else
 {
   disko.devices.disk.main = {
     type = "disk";

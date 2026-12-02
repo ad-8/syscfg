@@ -38,5 +38,8 @@ while read -r mapping; do
     esac
 done <<< "$mappings"
 
-exec "${nix_cmd[@]}" run 'github:nix-community/disko/b4b178f363e2e301a6137d734414b1c0182690aa#disko' \
+loadkeys de 2>/dev/null ||
+    printf 'Warning: could not load the de keymap. Type the LUKS passphrases in a de layout.\n' >&2
+
+exec "${nix_cmd[@]}" run --inputs-from "$flake" disko#disko \
     -- --mode destroy,format,mount --flake "$flake#$host"
