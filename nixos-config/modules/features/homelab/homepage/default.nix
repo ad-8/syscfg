@@ -84,6 +84,14 @@
                   siteMonitor = "http://${serverIp}:8000";
                 };
               }
+              {
+                Navidrome = {
+                  href = "http://${serverIp}:4533";
+                  icon = "navidrome.png";
+                  description = "Music";
+                  siteMonitor = "http://${serverIp}:4533";
+                };
+              }
             ];
           }
           {
@@ -94,6 +102,14 @@
                   icon = "linkding.png";
                   description = "Bookmarks";
                   siteMonitor = "http://${serverIp}:9090";
+                };
+              }
+              {
+                Miniflux = {
+                  href = "http://${serverIp}:8089";
+                  icon = "miniflux.png";
+                  description = "RSS Reader";
+                  siteMonitor = "http://${serverIp}:8089";
                 };
               }
               {
@@ -110,6 +126,14 @@
                   icon = "emacs.png";
                   description = "Todos";
                   siteMonitor = "http://${serverIp}:3388";
+                };
+              }
+              {
+                SearXNG = {
+                  href = "http://${serverIp}:8888";
+                  icon = "searxng.png";
+                  description = "Search";
+                  siteMonitor = "http://${serverIp}:8888";
                 };
               }
             ];
