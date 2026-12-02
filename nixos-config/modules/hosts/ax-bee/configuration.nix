@@ -6,17 +6,17 @@ in
 {
   flake.nixosConfigurations.ax-bee = inputs.nixpkgs-stable.lib.nixosSystem {
     modules = with modules.nixos; [
-      # foundation
+      # -- foundation --
       agenix
       core
       home-manager
 
-      # role
+      # -- role --
       audio
       mango
       workstation
 
-      # features
+      # -- features --
       # adb
       emacs
       syncthing
@@ -34,7 +34,7 @@ in
       mu4e
       restic
 
-      # host
+      # -- host --
       ax-bee
       {
         # Only Home Manager modules without a NixOS half go here. The features
