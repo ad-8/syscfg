@@ -1,12 +1,12 @@
 { config, ... }:
 
 {
-  flake.modules.nixos.cli =
+  flake.modules.nixos.core-cli-tools =
     { pkgs, ... }:
     {
       imports = [ config.flake.modules.nixos.nnn ];
 
-      home-manager.sharedModules = [ config.flake.modules.homeManager.cli ];
+      home-manager.sharedModules = [ config.flake.modules.homeManager.core-cli-tools ];
 
       environment.systemPackages = with pkgs; [
         babashka
@@ -35,7 +35,7 @@
       ];
     };
 
-  flake.modules.homeManager.cli.imports = with config.flake.modules.homeManager; [
+  flake.modules.homeManager.core-cli-tools.imports = with config.flake.modules.homeManager; [
     btop
     fastfetch
     fish

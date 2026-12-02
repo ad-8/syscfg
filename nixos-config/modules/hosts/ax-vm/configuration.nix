@@ -8,8 +8,8 @@ in
     system = "x86_64-linux";
     modules = with modules.nixos; [
       # foundation
-      core
-      cli
+      core-settings
+      core-cli-tools
       home-manager
 
       # features

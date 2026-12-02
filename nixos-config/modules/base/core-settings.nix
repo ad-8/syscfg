@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  flake.modules.nixos.core =
+  flake.modules.nixos.core-settings =
     { pkgs, ... }:
     {
       nixpkgs.overlays = [

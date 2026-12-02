@@ -8,8 +8,8 @@ in
     modules = with modules.nixos; [
       # -- foundation --
       agenix
-      core
-      cli
+      core-settings
+      core-cli-tools
       home-manager
 
       # -- role --
@@ -40,7 +40,7 @@ in
       {
         # Only Home Manager modules without a NixOS half go here. The features
         # above add their own Home Manager half via home-manager.sharedModules
-        # (e.g. cli brings fish, git, tmux; workstation brings emacs, gtk, ...).
+        # (e.g. core-cli-tools brings fish, git, tmux; workstation brings emacs, gtk, ...).
         home-manager.users.ax.imports = with modules.homeManager; [
           strawberry
           # rust

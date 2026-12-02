@@ -26,7 +26,7 @@ install a package and configure it. `pkgs` lists everything installed, with
 or without a module, so most `programs` also show up in `pkgs`, not the other
 way around. Same split for `hmprograms` and `hmpkgs`.
 
-Sources from your own modules show as `cli/nnn` or `base/core.nix`. Files
+Sources from your own modules show as `cli/nnn` or `base/core-settings.nix`. Files
 from NixOS, Home Manager and other inputs get a label, e.g.
 `nixos: programs/nano.nix` or `home-manager: programs/git.nix`.
 

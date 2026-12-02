@@ -8,8 +8,8 @@ in
     modules = with modules.nixos; [
       # foundation
       agenix
-      core
-      cli
+      core-settings
+      core-cli-tools
       home-manager
 
       # homelab
