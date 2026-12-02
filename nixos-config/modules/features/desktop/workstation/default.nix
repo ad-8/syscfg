@@ -41,7 +41,6 @@
 
   # The Home Manager modules for megasync, qt, and secret-service are off on purpose.
   flake.modules.homeManager.workstation.imports = with config.flake.modules.homeManager; [
-    cli
     clojure
     doom
     emacs

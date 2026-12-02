@@ -9,6 +9,7 @@ in
       # foundation
       agenix
       core
+      cli
       home-manager
 
       # homelab
@@ -34,7 +35,6 @@ in
       {
         home-manager.users.ax = { lib, ... }: {
           imports = with modules.homeManager; [
-            cli
             doom
           ];
           programs.starship.enableBashIntegration = lib.mkForce true;

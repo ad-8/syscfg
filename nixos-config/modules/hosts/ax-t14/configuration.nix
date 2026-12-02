@@ -9,6 +9,7 @@ in
       # foundation
       agenix
       core
+      cli
       home-manager
 
       # role

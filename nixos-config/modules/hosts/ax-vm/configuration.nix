@@ -9,6 +9,7 @@ in
     modules = with modules.nixos; [
       # foundation
       core
+      cli
       home-manager
 
       # features
@@ -20,7 +21,6 @@ in
       {
         home-manager.users.ax = { pkgs, ... }: {
           imports = with modules.homeManager; [
-            cli
             emacs
             nnn-preview
           ];
