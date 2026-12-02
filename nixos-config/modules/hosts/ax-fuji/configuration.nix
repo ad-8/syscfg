@@ -17,6 +17,7 @@ in
       gatus-push
       homepage
       jellyfin
+      miniflux
       navidrome
       radicale
       searx
