@@ -7,6 +7,8 @@
       imports = with config.flake.modules.nixos; [
         auth-agent
         bluetooth
+        clojure
+        direnv
         file-manager
         secret-service
       ];
@@ -15,13 +17,6 @@
 
       networking.networkmanager.enable = true;
 
-      # https://wiki.nixos.org/wiki/WireGuard#wg-quick_issues_with_NetworkManager
-      # didn't have this problem, but for me,
-      # prevents DNS leaks and works well with `wg-quick up`
-      networking.networkmanager.dns = "systemd-resolved";
-      services.resolved.enable = true;
-
-      programs.java.enable = true;
       # -------------------------------------
       fonts.packages = with pkgs; [
         nerd-fonts.hack
@@ -29,8 +24,6 @@
       # -------------------------------------
 
       environment.systemPackages = [ pkgs.ffmpeg-full ];
-
-      programs.direnv.enable = true;
 
       # The firewall is enabled by default on NixOS. Still, explicitly ensure it is enabled
       networking.firewall.enable = true;
@@ -41,7 +34,6 @@
 
   # The Home Manager modules for megasync, qt, and secret-service are off on purpose.
   flake.modules.homeManager.workstation.imports = with config.flake.modules.homeManager; [
-    clojure
     doom
     emacs
     gtk
