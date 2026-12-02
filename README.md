@@ -12,6 +12,9 @@
 
 ## NixOS
 
+To inspect a host's enabled services and programs, its packages and which file
+adds each one, see [`nixos-config/REPL.md`](nixos-config/REPL.md).
+
 ### Installation with LUKS -> convert to flake-based config
 
 Choose `GNOME` when booting the `Graphical ISO image` (uses the Calamares installer) *and* choose `GNOME` instead of `No desktop` in the installer for an easy initial WiFi setup.
