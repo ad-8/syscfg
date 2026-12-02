@@ -20,7 +20,7 @@
           style = "underline";
         };
         colors-dark = {
-          alpha = "0.97";
+          alpha = "0.87";
           blur = "yes";
         };
       };
