@@ -17,11 +17,11 @@ in
       workstation
 
       # features
-      adb
+      # adb
       emacs
       syncthing
       clamav
-      distrobox
+      # distrobox
       keyd
       openssh
       printing
@@ -30,7 +30,7 @@ in
       zfs
 
       firefox
-      gaming
+      # gaming
       mu4e
       restic
 
@@ -42,7 +42,7 @@ in
         # (e.g. workstation brings fish, git, tmux, emacs, gtk, ...).
         home-manager.users.ax.imports = with modules.homeManager; [
           strawberry
-          rust
+          # rust
           gleam
         ];
       }
