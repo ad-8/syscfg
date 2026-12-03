@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs-stable.url = "nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+    # nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     home-manager-stable = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
@@ -21,8 +21,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs-stable";
     };
-    # TODO: consider replacing with a ~10-line lib.fileset import (vimjoyer/nixconf flake.nix) once dendritic has proven itself;
-    #       his filter only skips `_` file names, add a whole-path `/_` check
     import-tree.url = "github:denful/import-tree";
   };
 
