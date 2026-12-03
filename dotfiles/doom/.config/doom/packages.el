@@ -51,19 +51,14 @@
 
 (package! dired-preview)
 (package! fzf)
-(package! lsp-treemacs)
-(package! ox-twbs) ;; export your Org files to Bootstrap-styled HTML
 (package! tldr)
-(package! devdocs)
 (package! rainbow-delimiters)
 (package! gotham-theme)
-(package! catppuccin-theme)
-(package! solarized-theme)
 
-(package! doric-themes)
-(package! tron-legacy-theme)
-
-(package! org-caldav)
+(when (modulep! :lang janet)
+  (package! ajrepl
+    :recipe (:type git :host github :repo "sogaiu/ajrepl"
+             :files (:defaults ("ajrepl/" "ajrepl/*")))))
 
 (package! denote)
 
@@ -71,7 +66,6 @@
 
 (package! elisp-autofmt)
 
-(package! cljbang
-  :recipe (:host github :repo "borkdude/cljbang.el"))
-
-(package! gleam-ts-mode)
+;; TODO: drop once Doom pins evil-snipe at ca8ff48 or newer. Doom's pin d814805
+;; makes s/f/t snipe in every buffer, magit included (evil-snipe #103).
+(package! evil-snipe :pin "ca8ff482f5a991c0bc3f56fea2b713ed030a4430")
