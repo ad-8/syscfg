@@ -80,3 +80,7 @@
   :recipe (:host github :repo "borkdude/cljbang.el"))
 
 (package! gleam-ts-mode)
+
+;; TODO: drop once Doom pins evil-snipe at ca8ff48 or newer. Doom's pin d814805
+;; makes s/f/t snipe in every buffer, magit included (evil-snipe #103).
+(package! evil-snipe :pin "ca8ff482f5a991c0bc3f56fea2b713ed030a4430")
