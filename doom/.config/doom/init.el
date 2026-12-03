@@ -14,6 +14,9 @@
 ;;      Alternatively, press 'gd' (or 'C-c c d') on a module to browse its
 ;;      directory (for easy access to its source code).
 
+;; Non-nil on OpenBSD; config.el and packages.el use it too.
+(defconst ax/openbsd-p (string-match-p "openbsd" system-configuration))
+
 (doom! :input
 
        :completion
@@ -55,14 +58,16 @@
        vc
 
        :term
-       (ghostel +everywhere)
+       (:unless ax/openbsd-p
+        (ghostel +everywhere))
 
        :checkers
        syntax
        (spell +flyspell)
 
        :tools
-       direnv
+       (:unless ax/openbsd-p
+        direnv)
        ;;docker
        ;;editorconfig      ; let someone else argue about tabs vs spaces
        (eval +overlay)     ; run code, run (also, repls)
@@ -83,17 +88,21 @@
        ;; tty
 
        :lang
-       (clojure +lsp +tree-sitter)
+       (:unless ax/openbsd-p
+        (clojure +lsp +tree-sitter))
        data
        emacs-lisp
-       (go +lsp +tree-sitter)
+       (:unless ax/openbsd-p
+        (go +lsp +tree-sitter))
        (:when (featurep :system 'bsd)
         (janet +tree-sitter))
        (markdown +tree-sitter)
-       (nix +lsp +tree-sitter)
+       (:unless ax/openbsd-p
+        (nix +lsp +tree-sitter))
        (org +pretty)
-       (rust +lsp +tree-sitter)
-       (sh +fish)
+       (:unless ax/openbsd-p
+        (rust +lsp +tree-sitter))
+       (:if ax/openbsd-p sh (sh +fish))
        (yaml +tree-sitter)
 
        :email
@@ -101,8 +110,9 @@
         (mu4e +mbsync +org))
 
        :app
-       calendar
-       emms
+       (:unless ax/openbsd-p
+        calendar
+        emms)
        ;; everywhere
        (rss +org)
 

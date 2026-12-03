@@ -64,11 +64,13 @@
         browse-url-generic-args '("--host" "xdg-open")))
 
 ;; doom doctor suggestions
-(setq shell-file-name (executable-find "bash"))
-(setq-default explicit-shell-file-name (executable-find "fish"))
+(setq shell-file-name (if ax/openbsd-p "/bin/ksh" (executable-find "bash")))
+(setq-default explicit-shell-file-name
+              (if ax/openbsd-p (getenv "SHELL") (executable-find "fish")))
 
-(after! org
-  (require 'ox-twbs))
+(unless ax/openbsd-p
+  (after! org
+    (require 'ox-twbs)))
 
 ;; get rid of the delay after executing delete-pair
 (setq delete-pair-blink-delay 0.1)
@@ -281,11 +283,12 @@ Fall back to `tmr-notification-notify' if notify-send is unavailable."
 
 ;; (add-hook 'clojure-mode-hook 'rainbow-delimiters-mode)
 
-(use-package! gleam-ts-mode
-  :mode (rx ".gleam" eos)
-  :config
-  (when (modulep! :tools lsp)
-    (add-hook 'gleam-ts-mode-local-vars-hook #'lsp! 'append)))
+(unless ax/openbsd-p
+  (use-package! gleam-ts-mode
+    :mode (rx ".gleam" eos)
+    :config
+    (when (modulep! :tools lsp)
+      (add-hook 'gleam-ts-mode-local-vars-hook #'lsp! 'append))))
 
 (setq-hook! 'go-mode-hook devdocs-current-docs '("go"))
 
@@ -915,18 +918,19 @@ Fall back to `tmr-notification-notify' if notify-send is unavailable."
   (map! :map elfeed-show-mode-map
         :n "q" #'+rss/delete-pane))
 
-(use-package! emms
-  :config
-  (emms-mpris-enable)
-  :custom
-  (emms-browser-covers #'emms-browser-cache-thumbnail-async) ; without this, no covers in browser
-  :bind ; TODO use evil binds and move to keybindings
-  (("C-c w m b" . emms-browser)
-   ("C-c w m e" . emms)
-   ("C-c w m p" . emms-play-playlist )
-   ("<XF86AudioPrev>" . emms-previous)
-   ("<XF86AudioNext>" . emms-next)
-   ("<XF86AudioPlay>" . emms-pause)))
+(unless ax/openbsd-p
+  (use-package! emms
+    :config
+    (emms-mpris-enable)
+    :custom
+    (emms-browser-covers #'emms-browser-cache-thumbnail-async) ; without this, no covers in browser
+    :bind ; TODO use evil binds and move to keybindings
+    (("C-c w m b" . emms-browser)
+     ("C-c w m e" . emms)
+     ("C-c w m p" . emms-play-playlist )
+     ("<XF86AudioPrev>" . emms-previous)
+     ("<XF86AudioNext>" . emms-next)
+     ("<XF86AudioPlay>" . emms-pause))))
 
 (setq emms-browser-playlist-info-title-format "%T. %t")
 
@@ -1052,13 +1056,15 @@ Fall back to `tmr-notification-notify' if notify-send is unavailable."
        (:desc "winner-undo" "u" #'winner-undo)
        (:desc "winner-redo" "U" #'winner-redo)
        (:desc "show amount of git commits" "#" #'ax/git-count-commits)
-       (:desc "org-publish to vps" "v" #'ax/publish-site)
        (:desc "visually select a window" "w" #'ace-window)
-       (:desc "open terminal (ghostel)" "RET" #'ghostel)
+       (:unless ax/openbsd-p
+        (:desc "org-publish to vps" "v" #'ax/publish-site)
+        (:desc "open terminal (ghostel)" "RET" #'ghostel))
        ;; nested
-       (:prefix ("c" . "calendar")
-        :desc "org-caldav sync" "s" #'org-caldav-sync
-        :desc "open calendar view" "c" #'ax/open-calendar)
+       (:unless ax/openbsd-p
+        (:prefix ("c" . "calendar")
+         :desc "org-caldav sync" "s" #'org-caldav-sync
+         :desc "open calendar view" "c" #'ax/open-calendar))
        (:prefix ("d" . "dirvish / delete")
         :desc "dirvish-fd" "f" #'dirvish-fd
         :desc "dired-do-kill-lines" "k" #'dired-do-kill-lines
@@ -1213,8 +1219,8 @@ Also drops the cached nav so nav.html edits are picked up."
 
 (setq ispell-program-name "hunspell")
 
-;; ax-x1c = OpenBSD (special case), everything else = NixOS
-(if (string-match-p "ax-x1c" (system-name))
+;; OpenBSD (special case), everything else = NixOS
+(if ax/openbsd-p
     ;; === OpenBSD settings ===
     (progn
       (setq ispell-dictionary "en-GB,de-DE")
