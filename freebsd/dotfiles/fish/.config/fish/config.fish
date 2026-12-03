@@ -26,6 +26,7 @@ abbr -a gr 'git restore'
 abbr -a gs 'git status'
 abbr -a gsw 'git show'
 
+alias x 'janet ~/x/janet/x.janet'
 abbr -a sc sysctl
 
 abbr -a hg 'history | grep -i'
@@ -38,7 +39,7 @@ abbr -a tl 'tree -L'
 abbr -a vd vim -d
 abbr -a pwdc 'pwd | wl-copy'
 # by default, when in nnn, `e` opens a file with $VISUAL
-abbr -a n "VISUAL='vim' nnn"
+abbr -a n "VISUAL='emacsclient -nw' nnn"
 
 abbr -a rc rclone
 abbr -a rcp 'rclone copy --progress'
@@ -63,6 +64,7 @@ alias l 'eza -l --group-directories-first --icons'
 alias lll 'eza -al --group-directories-first --icons'
 alias df 'df -hT'
 alias dcc 'joker $HOME/syscfg/scripts/bb/dict.cc.joke'
+alias ncdu ncdu2
 
 fish_add_path ~/.cargo/bin/
 fish_add_path ~/.config/emacs/bin/
