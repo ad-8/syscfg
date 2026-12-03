@@ -1231,7 +1231,7 @@ Also drops the cached nav so nav.html edits are picked up."
     ;; Plain word list for ispell word completion (ispell-completion-at-point,
     ;; the source of dictionary suggestions in corfu). NixOS has no
     ;; /usr/share/dict/words, so this file is provisioned by home-manager
-    ;; (config-emacs.nix -> ~/.local/share/dict/words). Without it the ispell capf
+    ;; (homeManager.emacs -> ~/.local/share/dict/words). Without it the ispell capf
     ;; errors and Doom silently disables it, leaving only dabbrev.
     (setq ispell-alternate-dictionary (expand-file-name "~/.local/share/dict/words"))
     ;; Use grep instead of `look' so word order / UTF-8 umlauts in the German
