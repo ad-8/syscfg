@@ -36,6 +36,7 @@ in
         home-manager.users.ax = { lib, ... }: {
           imports = with modules.homeManager; [
             doom
+            emacs
           ];
           programs.starship.enableBashIntegration = lib.mkForce true;
         };
