@@ -2,10 +2,10 @@
   description = "foo";
 
   inputs = {
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     # home-manager-unstable = { url = "github:nix-community/home-manager/master"; inputs.nixpkgs.follows = "nixpkgs-unstable"; };
@@ -15,13 +15,6 @@
     };
     agenix = {
       url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-    };
-    # TODO: pinned to the last rev before fdd668c8 broke the nix build (libcava.wrap vs nix/default.nix);
-    #       back to plain master once Alexays/Waybar#5427 is merged
-    #       (moot if the input goes first, see the waybar overlay TODO in modules/features/desktop/mango/default.nix)
-    waybar = {
-      url = "github:alexays/waybar/c15ec02ede4343592a59eb5c2ff4443c9c045f7c";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     flake-parts = {

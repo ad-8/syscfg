@@ -55,11 +55,10 @@ in
       ./_hardware-configuration.nix
     ];
 
-    # TODO: use stable's PGTK build once it ships Emacs 31.1 or newer.
-    # Emacs 31.1 fixes the save-place TRAMP error, and PGTK provides native Wayland support.
+    # PGTK provides native Wayland support.
     nixpkgs.overlays = [
       (final: prev: {
-        emacs = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.emacs31-pgtk;
+        emacs = prev.emacs-pgtk;
       })
     ];
 

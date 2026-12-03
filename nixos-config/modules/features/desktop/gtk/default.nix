@@ -6,6 +6,7 @@
       # apps whose cursor lookup falls back to the "default" theme; also sets
       # XCURSOR_THEME/XCURSOR_SIZE session vars
       home.pointerCursor = {
+        enable = true;
         name = "Numix-Cursor";
         package = pkgs.numix-cursor-theme;
         size = 24;

@@ -10,7 +10,7 @@
         gimp3
         kdePackages.okular
         keepassxc
-        libreoffice-fresh
+        libreoffice
         mousepad
         picard
         pika-backup
