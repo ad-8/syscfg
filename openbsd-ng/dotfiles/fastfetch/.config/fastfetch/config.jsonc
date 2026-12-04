@@ -59,6 +59,7 @@
       "type": "disk",
       "key": "  └󰋊",
       "keyColor": "green",
+      "folders": "/home",
       "format": "{size-percentage-bar}  {size-percentage}  {size-used>10} / {size-total}",
     },
     "break",
@@ -79,11 +80,6 @@
     {
       "type": "os",
       "key": " OS",
-      "keyColor": "green",
-    },
-    {
-      "type": "kernel",
-      "key": "  ├",
       "keyColor": "green",
     },
     {
@@ -120,7 +116,7 @@
       "type": "command",
       "key": "   OS Age ",
       "keyColor": "green",
-      "text": "b=$(stat -f %B / 2>/dev/null); [ \"${b:-0}\" -gt 0 ] && echo $(( ($(date +%s) - b) / 86400 )) days || echo n/a",
+      "text": "b=$(stat -f %m /etc/myname 2>/dev/null); [ \"${b:-0}\" -gt 0 ] && echo $(( ($(date +%s) - b) / 86400 )) days || echo n/a",
     },
     {
       "type": "uptime",
