@@ -30,6 +30,10 @@
           end
         end
 
+        local function toggle_animation()
+          swayimg.viewer.animation = not swayimg.viewer.animation
+        end
+
         local function toggle_text()
           swayimg.text.visible = not swayimg.text.visible
         end
@@ -58,16 +62,18 @@
 
         bind(swayimg.viewer, {
           h = function() swayimg.viewer.open("prev") end,
+          j = function() swayimg.viewer.open("next") end,
+          k = function() swayimg.viewer.open("prev") end,
           l = function() swayimg.viewer.open("next") end,
           g = function() swayimg.viewer.open("first") end,
           ["Shift+g"] = function() swayimg.viewer.open("last") end,
           Home = function() swayimg.viewer.open("first") end,
           End = function() swayimg.viewer.open("last") end,
-          space = function() swayimg.viewer.open("next") end,
           d = function() swayimg.viewer.open("next_dir") end,
           ["Shift+d"] = function() swayimg.viewer.open("prev_dir") end,
           ["Shift+r"] = function() swayimg.viewer.open("random") end,
-          p = function() swayimg.viewer.animation = not swayimg.viewer.animation end,
+          p = toggle_animation,
+          space = toggle_animation,
           o = function() step_frame(1) end,
           ["Shift+o"] = function() step_frame(-1) end,
           plus = function() zoom(0.1) end,
