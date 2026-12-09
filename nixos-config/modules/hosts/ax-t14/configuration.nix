@@ -44,8 +44,8 @@ in
     # laptop battery info via `upower --dump`
     services.upower.enable = true;
 
-    boot.initrd.luks.devices."luks-61a74d46-4933-489e-b52b-e52eb084e55b".device =
-      "/dev/disk/by-uuid/61a74d46-4933-489e-b52b-e52eb084e55b";
+     
+    boot.initrd.luks.devices."luks-e1dfec59-cedb-4e3c-86a6-5dd33c82edc5".device = "/dev/disk/by-uuid/e1dfec59-cedb-4e3c-86a6-5dd33c82edc5";
 
     networking.hostName = "ax-t14";
 

@@ -14,20 +14,20 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-55464e1b-d8b8-4b8e-a480-b4eb3d9a2ed8";
+    { device = "/dev/mapper/luks-3bd0efc6-a9c7-497a-913e-292553ded2a7";
       fsType = "ext4";
     };
 
-  boot.initrd.luks.devices."luks-55464e1b-d8b8-4b8e-a480-b4eb3d9a2ed8".device = "/dev/disk/by-uuid/55464e1b-d8b8-4b8e-a480-b4eb3d9a2ed8";
+  boot.initrd.luks.devices."luks-3bd0efc6-a9c7-497a-913e-292553ded2a7".device = "/dev/disk/by-uuid/3bd0efc6-a9c7-497a-913e-292553ded2a7";
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/2E64-ACEC";
+    { device = "/dev/disk/by-uuid/6410-EF26";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/mapper/luks-61a74d46-4933-489e-b52b-e52eb084e55b"; }
+    [ { device = "/dev/mapper/luks-e1dfec59-cedb-4e3c-86a6-5dd33c82edc5"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
