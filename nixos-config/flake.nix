@@ -10,7 +10,7 @@
     };
     # home-manager-unstable = { url = "github:nix-community/home-manager/master"; inputs.nixpkgs.follows = "nixpkgs-unstable"; };
     mangowm = {
-      url = "github:mangowm/mango/0.19.9";
+      url = "github:mangowm/mango/0.19.13";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     agenix = {
