@@ -1,0 +1,77 @@
+! After a change to this file, run `xrdb -merge ~/.Xresources`
+
+XTerm*loginShell: true
+
+! ########################################
+! Gotham, colors from themes/gotham/foot.theme
+XTerm*background:  #0c1014
+XTerm*foreground:  #99d1ce
+XTerm*cursorColor: #99d1ce
+
+XTerm*color0:  #0c1014
+XTerm*color1:  #c23127
+XTerm*color2:  #2aa889
+XTerm*color3:  #edb443
+XTerm*color4:  #195466
+XTerm*color5:  #4e5166
+XTerm*color6:  #33859e
+XTerm*color7:  #99d1ce
+
+XTerm*color8:  #0a3749
+XTerm*color9:  #d26937
+XTerm*color10: #091f2e
+XTerm*color11: #245361
+XTerm*color12: #0a3749
+XTerm*color13: #888ca6
+XTerm*color14: #599cab
+XTerm*color15: #d3ebe9
+
+! ########################################
+! Nord 
+  ! XTerm*background:  #2E3440
+  ! XTerm*foreground:  #D8DEE9
+  ! XTerm*cursorColor: #D8DEE9
+
+  ! XTerm*color0:  #3B4252
+  ! XTerm*color1:  #BF616A
+  ! XTerm*color2:  #A3BE8C
+  ! XTerm*color3:  #EBCB8B
+  ! XTerm*color4:  #81A1C1
+  ! XTerm*color5:  #B48EAD
+  ! XTerm*color6:  #88C0D0
+  ! XTerm*color7:  #E5E9F0
+
+  ! XTerm*color8:  #4C566A
+  ! XTerm*color9:  #BF616A
+  ! XTerm*color10: #A3BE8C
+  ! XTerm*color11: #EBCB8B
+  ! XTerm*color12: #81A1C1
+  ! XTerm*color13: #B48EAD
+  ! XTerm*color14: #8FBCBB
+  ! XTerm*color15: #ECEFF4
+! ########################################
+
+Xmessage*background:  #0c1014
+Xmessage*foreground:  #99d1ce
+Xmessage*borderColor: #245361
+Xmessage*message.scrollVertical: never
+
+! dont focus when it pops up (would move mouse there which is a no go)
+Xmessage.overrideRedirect: true
+Xmessage.borderWidth: 2
+Xmessage.borderColor: #edb443
+
+! make alt+. work in ksh
+XTerm*metaSendsEscape: true
+
+! make ctrl shift c/v work in xterm
+XTerm*VT100*translations: #override \n\
+    Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+    Ctrl Shift <Key>V: insert-selection(CLIPBOARD)
+
+! Selecting text copies it to CLIPBOARD, where Ctrl+Shift+V pastes from.
+! (shift+insert still works)
+! It leaves PRIMARY, the separate X11 selection, untouched.
+XTerm*selectToClipboard: true
+
+
