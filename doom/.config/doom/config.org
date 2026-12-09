@@ -1683,5 +1683,6 @@ or quickly want to try out a new idea.
 * testing cljbang
 Also to quickly write custom functionality, but partly in Clojure.
 #+begin_src elisp
-(when (file-exists-p "/home/ax/x/cljbang/axc.el") (load-file "/home/ax/x/cljbang/axc.el"))   
+(unless ax/openbsd-p
+  (when (file-exists-p "/home/ax/x/cljbang/axc.el") (load-file "/home/ax/x/cljbang/axc.el")))
 #+end_src
