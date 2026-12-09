@@ -12,8 +12,8 @@
     };
   };
 
-  flake.modules.homeManager.home-manager = {
-    home.stateVersion = "25.05";
+  flake.modules.homeManager.home-manager = { lib, ... }: {
+    home.stateVersion = lib.mkDefault "25.05";
     home.username = "ax";
     home.homeDirectory = "/home/ax";
 

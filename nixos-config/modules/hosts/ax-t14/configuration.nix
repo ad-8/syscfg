@@ -51,6 +51,7 @@ in
 
     networking.hostId = "18289c90"; # generated via `head -c4 /dev/urandom | od -A none -t x4`
 
-    system.stateVersion = "25.11";
+    system.stateVersion = "26.11";
+    home-manager.users.ax.home.stateVersion = "26.11";
   };
 }
