@@ -128,9 +128,11 @@
 ### --- formatting helpers ----------------------------------------------------
 
 (defn format-number
-  "Format a number to a whole-number string, normalizing -0 to 0."
+  "Format a number to a whole-number string, rounding half away from zero
+  (10.5 -> 11, -10.5 -> -11) like weather.clj and weather.joke, and
+  normalizing -0 to 0. Plain %.0f would round half to even (10.5 -> 10)."
   [num]
-  (def f (string/format "%.0f" (* 1.0 num)))
+  (def f (string/format "%.0f" (math/round num)))
   (if (= f "-0") "0" f))
 
 (defn extract-time [dt] (last (string/split "T" dt)))
@@ -157,8 +159,8 @@
                  (scan-number (day :temp-min))
                  (scan-number (day :temp-max))
                  (code-desc (day :weather-code) true)
-                 (day :wind_speed_10m_max)
-                 (day :wind_gusts_10m_max)))
+                 (math/round (day :wind_speed_10m_max))
+                 (math/round (day :wind_gusts_10m_max))))
 
 
 ### --- hourly view -----------------------------------------------------------
