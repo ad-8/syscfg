@@ -17,22 +17,28 @@ adds each one, see [`nixos-config/REPL.md`](nixos-config/REPL.md).
 
 ### Installation with LUKS -> convert to flake-based config
 
-Boot the `Graphical ISO image` and connect to WiFi in the live session's
-GNOME menu: the installer downloads packages. In the installer (Calamares),
-turn on encryption, create the user `ax` and choose `No desktop`; the flake
-brings the desktop.
+0. Boot the `Graphical ISO image`, Gnome version.
 
-Post-install steps (the fresh system has bash, not fish; `$` = run as `ax`,
-not root; `sudo` where root is needed):
+Live ISO - Gnome Settings:
+- turn on dark mode
+- set keyboard layout
+- connect to wifi
 
-1. Log in on the TTY as `ax` (not root), switch to the German layout (step 4
-   sets it for good) and connect to WiFi (will be saved for later).
+Live ISO - Installer:
+- create user `ax`, tick "use same passwd. for root"
+- use LUKS for full disk enc.
+- swap for hibernate if laptop, else less is ok
+- select the `no desktop` option
+
+Reboot and log in as user `ax`.
+
+1. Set keyboard layout (for this session) and connect to wifi (will be saved permanently).
 ```bash
 $ sudo loadkeys de-latin1
 $ nmcli device wifi connect 'SSID' --ask
 ```
 
-2. Open a shell with git and vim; run steps 2-4 inside it:
+2. Open a shell with git and vim, don't exit it until reboot.
 ```bash
 $ nix-shell -p git vim
 ```
@@ -48,24 +54,23 @@ $ git -C ~/syscfg add nixos-config/modules/hosts/<host>
 ```
 
 3. Open `~/syscfg/nixos-config/modules/hosts/<host>/configuration.nix` in vim
-   and delete the old `boot.initrd.luks.devices` statement (the old install's
-   or the template's swap). Always: a leftover makes the boot wait for a
-   device that doesn't exist. With LUKS swap, first put the cursor above it
-   and read in the installer's line:
+   and delete the existing `boot.initrd.luks.devices` statement.  
+   Then read in the new one:
 ```vim
 :r !grep 'luks.devices' /etc/nixos/configuration.nix
 ```
 
-4. In the same shell, build the flake config for the next boot and reboot.
-   On a host with agenix secrets the first boot reports decrypt errors, because
-   the new host key isn't a recipient yet; that's expected. Do the rekey
-   *after* this reboot, see "Hosts with agenix secrets" below.
+4. rebuild and reboot
+
+   *On a host with agenix secrets* the first boot reports decrypt errors, because
+   the new host key isn't a recipient yet; that's expected.  
+   Do the rekey *after* this reboot, see "Hosts with agenix secrets" below.
 ```bash
 $ sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake ~/syscfg/nixos-config#<host>
 $ sudo reboot
 ```
 
-5. follow the ~5 post-setup steps in `~/org/nixos.org` (run the theme switcher, set up doom emacs and firefox, ...)
+5. follow the ~5 post-setup steps in `~/org/notes-unix/nixos.org`
 
 #### New host
 
