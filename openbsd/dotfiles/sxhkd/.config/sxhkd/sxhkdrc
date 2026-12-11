@@ -8,18 +8,32 @@ super + o ; {d, e, k, x}
 
 # --------------------------------------------------------------
 #                       MODE EXEC
-super + x ; w
+super + alt + w
      janet ~/syscfg/openbsd/scripts/weather.janet dunst
 # --------------------------------------------------------------
 
 
 # --------------------------------------------------------------
-#                       MODE CHANGE
+#                       "BACKPORTED" wlr-which-key bindings
+#                       and and similar ones
 
-super + o; l
+
+super + shift + space; c; l
       ~/syscfg/openbsd/scripts/dmenu-light.sh
-super + o; v
+super + shift + space; c; v
       ~/syscfg/openbsd/scripts/dmenu-sound.sh
+
+
+# screenshot - all/everything
+super + shift + space; s; {a,e}
+     p='/tmp/screenshot_openbsd_'"$(date '+%Y%m%d_%H%M%S')"'.png'; scrot "$p" && notify-send -t 4000 'screenshot everything' "$p"
+# screenshot - select rectangle
+super + shift + space; s; s
+     p='/tmp/screenshot_openbsd_'"$(date '+%Y%m%d_%H%M%S')"'.png'; scrot -s "$p" && notify-send -t 4000 'screenshot selection' "$p"
+# screenshot - window
+super + shift + space; s; w
+     p='/tmp/screenshot_openbsd_'"$(date '+%Y%m%d_%H%M%S')"'.png'; scrot -u "$p" && notify-send -t 4000 'screenshot window' "$p"
+# --------------------------------------------------------------
 
 # --------------------------------------------------------------
 
@@ -76,15 +90,3 @@ super + mod1 + space
 # --------------------------------------------------------------
 
 
-# --------------------------------------------------------------
-#                       SCREENSHOTS
-# screenshot - everything
-super + x; s; e
-     p='/tmp/screenshot_openbsd_'"$(date '+%Y%m%d_%H%M%S')"'.png'; scrot "$p" && notify-send -t 4000 'screenshot everything' "$p"
-# screenshot - select rectangle
-super + x; s; s
-     p='/tmp/screenshot_openbsd_'"$(date '+%Y%m%d_%H%M%S')"'.png'; scrot -s "$p" && notify-send -t 4000 'screenshot selection' "$p"
-# screenshot - window
-super + x; s; w
-     p='/tmp/screenshot_openbsd_'"$(date '+%Y%m%d_%H%M%S')"'.png'; scrot -u "$p" && notify-send -t 4000 'screenshot window' "$p"
-# --------------------------------------------------------------
