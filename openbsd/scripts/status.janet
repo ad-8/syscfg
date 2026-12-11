@@ -48,7 +48,9 @@
                    "AC"
                    (let [m (scan-number mins)]
                      (string (div m 60) "h" (mod m 60) "m")))]
-    (printf "󰄌 %s%% %s %.1fW" life time-str rate)))
+    (if (= 0 rate)
+      (printf "󰄌 %s%% %s" life time-str)
+      (printf "󰄌 %s%% %s %.1fW" life time-str rate))))
 
 (defn vpn []
   (defn descr [iface]
