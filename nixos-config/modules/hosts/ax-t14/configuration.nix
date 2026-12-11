@@ -1,9 +1,10 @@
-{ config, inputs, ... }:
-
-let
-  modules = config.flake.modules;
-in
 {
+  config,
+  inputs,
+  ...
+}: let
+  modules = config.flake.modules;
+in {
   flake.nixosConfigurations.ax-t14 = inputs.nixpkgs-stable.lib.nixosSystem {
     modules = with modules.nixos; [
       # foundation
@@ -44,7 +45,6 @@ in
     # laptop battery info via `upower --dump`
     services.upower.enable = true;
 
-     
     boot.initrd.luks.devices."luks-e1dfec59-cedb-4e3c-86a6-5dd33c82edc5".device = "/dev/disk/by-uuid/e1dfec59-cedb-4e3c-86a6-5dd33c82edc5";
 
     networking.hostName = "ax-t14";

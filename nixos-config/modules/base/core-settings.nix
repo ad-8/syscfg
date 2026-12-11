@@ -1,67 +1,65 @@
 {
-  flake.modules.nixos.core-settings =
-    { pkgs, ... }:
-    {
-      nix.settings.experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      nixpkgs.config.allowUnfree = true;
+  flake.modules.nixos.core-settings = {pkgs, ...}: {
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    nixpkgs.config.allowUnfree = true;
 
-      boot.loader.systemd-boot.enable = true;
-      boot.loader.efi.canTouchEfiVariables = true;
+    boot.loader.systemd-boot.enable = true;
+    boot.loader.efi.canTouchEfiVariables = true;
 
-      time.timeZone = "Europe/Berlin";
+    time.timeZone = "Europe/Berlin";
 
-      i18n.defaultLocale = "en_US.UTF-8";
-      i18n.extraLocaleSettings = {
-        LC_ADDRESS = "de_DE.UTF-8";
-        LC_IDENTIFICATION = "de_DE.UTF-8";
-        LC_MEASUREMENT = "de_DE.UTF-8";
-        LC_MONETARY = "de_DE.UTF-8";
-        LC_NAME = "de_DE.UTF-8";
-        LC_NUMERIC = "de_DE.UTF-8";
-        LC_PAPER = "de_DE.UTF-8";
-        LC_TELEPHONE = "de_DE.UTF-8";
-        LC_TIME = "de_DE.UTF-8";
-      };
-
-      console.keyMap = "de-latin1";
-      services.xserver.xkb = {
-        layout = "de";
-        variant = "";
-      };
-
-      users.users.ax = {
-        shell = pkgs.fish;
-        isNormalUser = true;
-        description = "ax";
-        extraGroups = [
-          "networkmanager"
-          "video"
-          "wheel"
-        ];
-      };
-
-      programs.fish.enable = true;
-
-      environment.sessionVariables.COLORTERM = "truecolor";
-
-      # ensure the client has the necessary NFS utilities installed
-      boot.supportedFilesystems = [ "nfs" ];
-
-      security.sudo.extraConfig = ''
-        Defaults timestamp_timeout=30
-      '';
-
-      # verify with `systemctl [--user] show | grep 10s`
-      systemd.settings.Manager = {
-        DefaultTimeoutStopSec = "10s";
-        DefaultDeviceTimeoutSec = "10s";
-      };
-      systemd.user.settings.Manager = {
-        DefaultTimeoutStartSec = "10s";
-        DefaultTimeoutStopSec = "10s";
-      };
+    i18n.defaultLocale = "en_US.UTF-8";
+    i18n.extraLocaleSettings = {
+      LC_ADDRESS = "de_DE.UTF-8";
+      LC_IDENTIFICATION = "de_DE.UTF-8";
+      LC_MEASUREMENT = "de_DE.UTF-8";
+      LC_MONETARY = "de_DE.UTF-8";
+      LC_NAME = "de_DE.UTF-8";
+      LC_NUMERIC = "de_DE.UTF-8";
+      LC_PAPER = "de_DE.UTF-8";
+      LC_TELEPHONE = "de_DE.UTF-8";
+      LC_TIME = "de_DE.UTF-8";
     };
+
+    console.keyMap = "de-latin1";
+    services.xserver.xkb = {
+      layout = "de";
+      variant = "";
+    };
+
+    users.users.ax = {
+      shell = pkgs.fish;
+      isNormalUser = true;
+      description = "ax";
+      extraGroups = [
+        "networkmanager"
+        "video"
+        "wheel"
+      ];
+    };
+
+    programs.fish.enable = true;
+
+    environment.sessionVariables.COLORTERM = "truecolor";
+
+    # ensure the client has the necessary NFS utilities installed
+    boot.supportedFilesystems = ["nfs"];
+
+    security.sudo.extraConfig = ''
+      Defaults timestamp_timeout=30
+    '';
+
+    # verify with `systemctl [--user] show | grep 10s`
+    systemd.settings.Manager = {
+      DefaultTimeoutStopSec = "10s";
+      DefaultDeviceTimeoutSec = "10s";
+    };
+    systemd.user.settings.Manager = {
+      DefaultTimeoutStartSec = "10s";
+      DefaultTimeoutStopSec = "10s";
+    };
+  };
 }

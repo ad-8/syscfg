@@ -6,9 +6,7 @@
   lib,
   modulesPath,
   ...
-}:
-
-{
+}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
@@ -20,17 +18,16 @@
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+  boot.initrd.kernelModules = [];
+  boot.kernelModules = ["kvm-intel"];
+  boot.extraModulePackages = [];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/b0f7d957-e024-4fdc-aca3-e0df0877376c";
     fsType = "ext4";
   };
 
-  boot.initrd.luks.devices."luks-a2978bc4-a7d0-42ef-bf34-cf992ade1a90".device =
-    "/dev/disk/by-uuid/a2978bc4-a7d0-42ef-bf34-cf992ade1a90";
+  boot.initrd.luks.devices."luks-a2978bc4-a7d0-42ef-bf34-cf992ade1a90".device = "/dev/disk/by-uuid/a2978bc4-a7d0-42ef-bf34-cf992ade1a90";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/DF22-83CB";
@@ -42,7 +39,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/024fce9d-4de3-4ba7-a108-037106b5179a"; }
+    {device = "/dev/disk/by-uuid/024fce9d-4de3-4ba7-a108-037106b5179a";}
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

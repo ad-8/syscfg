@@ -5,15 +5,14 @@
 # ls /etc/profiles/per-user/$(id -n -u)/share/applications # for user packages
 # ls ~/.nix-profile/share/applications # for home-manager packages
 let
-  audioPlayer = [ "mpv.desktop" ];
-  browser = [ "vivaldi-stable.desktop" ];
-  emacs = [ "emacsclient.desktop" ];
-  imageViewer = [ "swayimg.desktop" ];
-  pdfReader = [ "org.kde.okular.desktop" ];
-  simpleTextEditor = [ "org.xfce.mousepad.desktop" ];
-  videoPlayer = [ "mpv.desktop" ];
-in
-{
+  audioPlayer = ["mpv.desktop"];
+  browser = ["vivaldi-stable.desktop"];
+  emacs = ["emacsclient.desktop"];
+  imageViewer = ["swayimg.desktop"];
+  pdfReader = ["org.kde.okular.desktop"];
+  simpleTextEditor = ["org.xfce.mousepad.desktop"];
+  videoPlayer = ["mpv.desktop"];
+in {
   flake.modules.homeManager.mime = {
     xdg.mimeApps = {
       enable = true;

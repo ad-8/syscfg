@@ -1,8 +1,6 @@
 {
-  flake.modules.homeManager.tmux =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.tmux ];
-      home.file.".tmux.conf".source = ./.tmux.conf;
-    };
+  flake.modules.homeManager.tmux = {pkgs, ...}: {
+    home.packages = [pkgs.tmux];
+    home.file.".tmux.conf".source = ./.tmux.conf;
+  };
 }

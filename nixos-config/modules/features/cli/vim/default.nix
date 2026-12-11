@@ -1,8 +1,6 @@
 {
-  flake.modules.homeManager.vim =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.vim ];
-      home.file.".vimrc".source = ./vimrc;
-    };
+  flake.modules.homeManager.vim = {pkgs, ...}: {
+    home.packages = [pkgs.vim];
+    home.file.".vimrc".source = ./vimrc;
+  };
 }

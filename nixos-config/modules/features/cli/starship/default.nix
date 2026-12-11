@@ -60,8 +60,7 @@ let
       disabled = true;
     };
   };
-in
-{
+in {
   flake.modules.homeManager.starship = {
     programs.starship = {
       enable = true;

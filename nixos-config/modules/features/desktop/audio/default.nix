@@ -1,8 +1,6 @@
-{ config, ... }:
-
-{
+{config, ...}: {
   flake.modules.nixos.audio = {
-    home-manager.sharedModules = [ config.flake.modules.homeManager.audio ];
+    home-manager.sharedModules = [config.flake.modules.homeManager.audio];
 
     # Enable sound with pipewire.
     services.pulseaudio.enable = false;
@@ -15,7 +13,7 @@
     };
   };
 
-  flake.modules.homeManager.audio = { pkgs, ... }: {
+  flake.modules.homeManager.audio = {pkgs, ...}: {
     home.packages = with pkgs; [
       pavucontrol
       playerctl

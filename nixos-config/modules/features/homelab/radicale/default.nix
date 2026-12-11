@@ -1,11 +1,11 @@
 {
   flake.modules.nixos.radicale = {
-    networking.firewall.allowedTCPPorts = [ 5232 ];
+    networking.firewall.allowedTCPPorts = [5232];
 
     services.radicale = {
       enable = true;
       settings = {
-        server.hosts = [ "0.0.0.0:5232" ];
+        server.hosts = ["0.0.0.0:5232"];
         auth = {
           type = "htpasswd";
           # file not managed by NixOS (contains hashed passwords) — recreate with (see radicale docs):

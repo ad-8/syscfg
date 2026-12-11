@@ -1,9 +1,10 @@
-{ config, inputs, ... }:
-
-let
-  modules = config.flake.modules;
-in
 {
+  config,
+  inputs,
+  ...
+}: let
+  modules = config.flake.modules;
+in {
   flake.nixosConfigurations.ax-bee = inputs.nixpkgs-stable.lib.nixosSystem {
     modules = with modules.nixos; [
       # -- foundation --
@@ -62,8 +63,7 @@ in
       })
     ];
 
-    boot.initrd.luks.devices."luks-1101d87b-2380-4455-a516-1dda026f32e3".device =
-      "/dev/disk/by-uuid/1101d87b-2380-4455-a516-1dda026f32e3";
+    boot.initrd.luks.devices."luks-1101d87b-2380-4455-a516-1dda026f32e3".device = "/dev/disk/by-uuid/1101d87b-2380-4455-a516-1dda026f32e3";
     networking.hostName = "ax-bee";
     networking.networkmanager.wifi.powersave = false;
 

@@ -1,8 +1,6 @@
-{ config, ... }:
-
-{
+{config, ...}: {
   flake.modules.homeManager.fish = {
-    imports = [ config.flake.modules.homeManager.nnn ];
+    imports = [config.flake.modules.homeManager.nnn];
 
     xdg.configFile = {
       "fish/config.fish".source = ./config.fish;

@@ -1,9 +1,10 @@
-{ config, inputs, ... }:
-
-let
-  modules = config.flake.modules;
-in
 {
+  config,
+  inputs,
+  ...
+}: let
+  modules = config.flake.modules;
+in {
   flake.nixosConfigurations.ax-vm = inputs.nixpkgs-stable.lib.nixosSystem {
     system = "x86_64-linux";
     modules = with modules.nixos; [
@@ -19,7 +20,7 @@ in
       # host
       ax-vm
       {
-        home-manager.users.ax = { pkgs, ... }: {
+        home-manager.users.ax = {pkgs, ...}: {
           imports = with modules.homeManager; [
             emacs
             nnn-preview
@@ -33,27 +34,24 @@ in
     ];
   };
 
-  flake.modules.nixos.ax-vm =
-    { pkgs, ... }:
+  flake.modules.nixos.ax-vm = {pkgs, ...}: {
+    imports = [
+      ./_hardware-configuration.nix
+    ];
 
-    {
-      imports = [
-        ./_hardware-configuration.nix
-      ];
+    services.qemuGuest.enable = true;
 
-      services.qemuGuest.enable = true;
+    # kept from when ax-vm had home-manager's gtk settings (dconf writes); likely unneeded since 4976ee47
+    programs.dconf.enable = true;
 
-      # kept from when ax-vm had home-manager's gtk settings (dconf writes); likely unneeded since 4976ee47
-      programs.dconf.enable = true;
+    environment.systemPackages = with pkgs; [
+      unzip
+    ];
 
-      environment.systemPackages = with pkgs; [
-        unzip
-      ];
+    networking.hostName = "ax-vm";
 
-      networking.hostName = "ax-vm";
+    services.openssh.enable = true;
 
-      services.openssh.enable = true;
-
-      system.stateVersion = "25.11";
-    };
+    system.stateVersion = "25.11";
+  };
 }

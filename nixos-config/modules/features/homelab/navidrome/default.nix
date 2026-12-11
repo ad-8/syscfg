@@ -12,6 +12,6 @@
     };
 
     # don't start navidrome before the NAS music share is mounted, or it serves an empty library
-    systemd.services.navidrome.unitConfig.RequiresMountsFor = [ "/nas/tmp/music-discographies" ];
+    systemd.services.navidrome.unitConfig.RequiresMountsFor = ["/nas/tmp/music-discographies"];
   };
 }

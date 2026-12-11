@@ -1,5 +1,4 @@
 # man foot.ini
-
 {
   flake.modules.homeManager.foot = {
     programs.foot = {
