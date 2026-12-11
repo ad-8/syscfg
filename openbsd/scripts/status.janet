@@ -34,13 +34,21 @@
 (defn battery []
   (let [life (sh "apm" "-l")
         mins (sh "apm" "-m")
-        rate (string/replace " (rate)" ""
-                             (sh "sysctl" "-n" "hw.sensors.acpibat0.power0"))
+        # thinkpad
+        # rate (string/replace " (rate)" ""
+        #                      (sh "sysctl" "-n" "hw.sensors.acpibat0.power0"))
+        # dell
+        rate (->> (sh "sysctl" "-n" "hw.sensors.acpibat0.current0" "hw.sensors.acpibat0.volt1")
+                  (string/split "\n")
+                  (map |(string/split " " $))
+                  (map first)
+                  (map scan-number)
+                  (reduce2 *))
         time-str (if (or (empty? mins) (= mins "unknown"))
                    "AC"
                    (let [m (scan-number mins)]
                      (string (div m 60) "h" (mod m 60) "m")))]
-    (printf "󰄌 %s%% %s %s" life time-str rate)))
+    (printf "󰄌 %s%% %s %.1fW" life time-str rate)))
 
 (defn vpn []
   (defn descr [iface]
@@ -62,18 +70,18 @@
 (defn datetime []
   # os/date gives :week-day 0=Sun, :month-day/:month 0-based; map to the
   # German weekday and the original's "<cal> WD dd.mm.  <clock> HH:MM" layout.
-  (let [d  (os/date (os/time) true)
+  (let [d (os/date (os/time) true)
         wd (get ["So" "Mo" "Di" "Mi" "Do" "Fr" "Sa"] (d :week-day))]
     (printf "\xef\x81\xb3 %s %02d.%02d. \xef\x80\x97 %02d:%02d"
             wd (inc (d :month-day)) (inc (d :month))
             (d :hours) (d :minutes))))
 
 (def commands
-  {"volume"    volume
-   "battery"   battery
-   "vpn"       vpn
+  {"volume" volume
+   "battery" battery
+   "vpn" vpn
    "backlight" backlight
-   "datetime"  datetime})
+   "datetime" datetime})
 
 (defn main [& args]
   (let [cmd (get args 1)
