@@ -6,6 +6,7 @@
       pdftk
       steam-run
       unzip
+      zip
     ];
   };
 }
