@@ -51,7 +51,8 @@ in {
         # Video
         "video/mp4" = videoPlayer;
         "video/webm" = videoPlayer;
-        "video/x-matroska" = videoPlayer; # .mkv
+        "video/matroska" = videoPlayer; # .mkv (canonical)
+        "video/x-matroska" = videoPlayer; # .mkv (legacy alias)
         "video/quicktime" = videoPlayer; # .mov
         "video/x-msvideo" = videoPlayer; # .avi
         "video/x-ms-wmv" = videoPlayer; # .wmv
