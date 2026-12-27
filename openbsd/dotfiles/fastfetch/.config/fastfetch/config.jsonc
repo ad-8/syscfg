@@ -88,13 +88,18 @@
       "keyColor": "green",
     },
     {
-      "type": "shell",
+      "type": "wm",
+      "key": "  ├",
+      "keyColor": "green",
+    },
+    {
+      "type": "terminal",
       "key": "  ├",
       "keyColor": "green",
     },
     {
-      "type": "wm",
-      "key": "  └",
+      "type": "shell",
+      "key": "  └",
       "keyColor": "green",
     },
     {
