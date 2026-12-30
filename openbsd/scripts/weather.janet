@@ -310,7 +310,7 @@
   (def curr-desc (code-desc (curr :weather_code) day?))
   (def weather (print-for-i3bar-short 200 curr-temp curr-desc))
   (case wm
-    "dwm" (string/format "%s %s" weather location)
+    "dwm" (string/format "%s %v" weather location)
     "i3"  (json/encode {:text (string/format "%s°C %s" curr-temp curr-desc)})))
 
 
